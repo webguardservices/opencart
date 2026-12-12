@@ -1,0 +1,160 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="rs" id="wgms">
+    <div class="rs-top"><div class="rs-in rs-top-row">
+      <div class="rs-name"><span class="rs-brand"><i class="fa fa-envelope" aria-hidden="true"></i></span><h1>{{ text_name }}</h1></div>
+      <nav class="rs-tabs" aria-label="{{ text_name }}">
+        <a href="#now" data-tab="now" aria-current="page">{{ tab_now }}</a>
+        <a href="#emails" data-tab="emails">{{ tab_emails }}</a>
+        <a href="#automatic" data-tab="automatic">{{ tab_automatic }}</a>
+        <a href="#people" data-tab="people">{{ tab_people }}</a>
+        <a href="#delivery" data-tab="delivery">{{ tab_delivery }}</a>
+        <a href="#settings" data-tab="settings">{{ tab_settings }}</a>
+      </nav>
+      <button type="button" class="btn2 lime" id="wgms-new"><i class="fa fa-plus" aria-hidden="true"></i><span>{{ button_new }}</span></button>
+      <div class="ms-helpplace" data-help></div>
+    </div></div>
+    <div class="rs-in">
+      <div class="rs-update" id="wgms-update" role="status" hidden data-wg-update data-installed="{{ version|e('html_attr') }}" data-feed="https://webguardservices.com/extensions/email/latest.json" data-key="webguard_mail_studio">
+        <span><b>{{ wg_update_name|e }}{{ ' ' }}<span data-latest></span>{{ ' ' }}{{ wg_update_available|e }}</b>{{ ' ' }}{{ wg_update_installed|format(version)|e }}</span>
+        <a class="btn2" href="https://www.opencart.com/index.php?route=marketplace/extension/info&amp;extension_id=51171" target="_blank" rel="noopener noreferrer">{{ wg_update_get|e }}</a>
+      </div>
+      <div id="wgms-message" role="status" aria-live="polite"></div>
+      <div id="wgms-hold" aria-live="polite"></div>
+      <p id="wgms-reading" class="quiet" role="status" hidden></p>
+      <div class="rs-bar" id="wgms-bar"><span class="rs-asof" id="wgms-asof"></span><div class="rs-seg" id="wgms-span" role="group" aria-label="{{ text_time }}"></div></div>
+
+      <div data-page="now">
+        <section class="rs-card ms-hero" id="wgms-hero" aria-live="polite"></section>
+        <div id="wgms-readycard" hidden><div class="rs-section"><h2>{{ text_ready }}</h2></div><div id="wgms-ready" class="ms-gos"></div><div class="rs-section"><h2>{{ text_more_flows }}</h2></div><div id="wgms-readyflows" class="ms-flows"></div></div>
+        <div class="rs-tiles ms-tiles" id="wgms-tiles"></div>
+        <div class="rs-two" id="wgms-nowtwo" hidden>
+          <section class="rs-card" id="wgms-chartcard" hidden><header><h2>{{ text_chart }}</h2></header><div id="wgms-chart"></div></section>
+          <section class="rs-card" id="wgms-nextcard"><header><h2>{{ text_next }}</h2><span id="wgms-nextall"></span></header><div id="wgms-next" class="ms-flush"></div></section>
+        </div>
+        <details class="rs-count"><summary>{{ text_counted }}</summary><ul><li>{{ text_c_checked }}</li><li>{{ text_c_levels }}</li><li>{{ text_c_sent }}</li><li id="wgms-counted"></li><li id="wgms-countedorders" hidden></li><li>{{ text_private }}</li></ul></details>
+      </div>
+
+      <div data-page="emails" hidden>
+        <section class="rs-card"><header><h2>{{ text_emails }}</h2></header><div id="wgms-list" class="ms-flush"></div></section>
+        <div class="rs-section" id="wgms-startsbox"><h2>{{ text_start }}</h2></div>
+        <div class="rs-cards ms-starts" id="wgms-starts"></div>
+      </div>
+
+      <div data-page="editor" hidden>
+        <div class="rs-title">
+          <input id="wgms-name" maxlength="100" aria-label="{{ entry_name }}" placeholder="{{ entry_name }}">
+          <h2 id="wgms-flowname" tabindex="-1" hidden></h2>
+          <div class="rs-acts">
+            <button type="button" class="btn2 bare" id="wgms-back"><i class="fa fa-arrow-left" aria-hidden="true"></i><span>{{ button_back }}</span></button>
+            <button type="button" class="btn2" id="wgms-test"><i class="fa fa-paper-plane-o" aria-hidden="true"></i><span>{{ button_test }}</span></button>
+            <button type="button" class="btn2" id="wgms-save"><i class="fa fa-bookmark-o" aria-hidden="true"></i><span>{{ button_save }}</span></button>
+            <button type="button" class="btn2 main" id="wgms-send">{{ button_review }}</button>
+          </div>
+        </div>
+        <div class="ms-langs" id="wgms-langs" hidden><div class="rs-seg" id="wgms-lang" role="group" aria-label="{{ text_language }}"></div><span class="quiet" id="wgms-langnote"></span><button type="button" class="btn2 bare danger" id="wgms-langgone" hidden>{{ button_langgone }}</button></div>
+        <div class="ms-editor">
+          <div>
+            <section class="rs-card ms-pad">
+              <div class="field" id="wgms-groupbox"><label for="wgms-group">{{ entry_group }}</label><select id="wgms-group"></select></div>
+              <div class="field"><label for="wgms-subject">{{ entry_subject }}</label><input id="wgms-subject" maxlength="150"><small class="quiet">{{ help_subject }}</small></div>
+              <div class="field"><label for="wgms-preview">{{ entry_preview }}</label><input id="wgms-preview" maxlength="150"></div>
+            </section>
+            <section class="rs-card ms-pad"><h2>{{ text_blocks }}</h2><div class="ms-adds" id="wgms-adds" role="group" aria-label="{{ text_add }}"></div><ul class="ms-blocks" id="wgms-blocks"></ul></section>
+            <section class="rs-card ms-pad"><h2>{{ text_style }}</h2>
+              <div class="ms-colors"><div class="field"><label for="wgms-color">{{ entry_color }}</label><input type="color" id="wgms-color"></div><div class="field"><label for="wgms-backcolor">{{ entry_back }}</label><input type="color" id="wgms-backcolor"></div></div>
+              <label class="tick ms-tick"><input type="checkbox" id="wgms-logo">{{ entry_logo }}</label>
+              <p class="quiet ms-under">{{ text_footer }}</p>
+            </section>
+          </div>
+          <section class="rs-card ms-view"><header><div class="ms-viewhead"><h2 id="wgms-vsubject">{{ text_preview }}</h2><span class="quiet" id="wgms-vnote"></span></div><div class="rs-seg" id="wgms-width" role="group" aria-label="{{ text_preview }}"><button type="button" aria-pressed="true" aria-label="{{ text_computer }}"><i class="fa fa-desktop" aria-hidden="true"></i></button><button type="button" aria-pressed="false" aria-label="{{ text_phone }}"><i class="fa fa-mobile" aria-hidden="true"></i></button></div></header><div><iframe id="wgms-frame" sandbox="" title="{{ text_preview }}"></iframe></div></section>
+        </div>
+      </div>
+
+      <div data-page="automatic" hidden>
+        <div id="wgms-flowlist"><div class="ms-flows" id="wgms-flows"></div><details class="rs-count"><summary>{{ text_counted }}</summary><ul><li>{{ text_flows_help }}</li><li>{{ js_r_late }}</li><li>{{ js_r_check }}</li></ul></details></div>
+        <div id="wgms-flow" hidden>
+          <div class="ms-flowhead"><a class="btn2 bare" href="#automatic"><i class="fa fa-arrow-left" aria-hidden="true"></i><span>{{ tab_automatic }}</span></a><h2 id="wgms-ftitle" tabindex="-1"></h2><div class="rs-seg" id="wgms-fstatus" role="group" aria-label="{{ text_status }}"></div><span class="quiet" id="wgms-fstate"></span></div>
+          <div id="wgms-fnotes"></div>
+          <div class="ms-flow">
+            <div><div class="ms-draw" id="wgms-draw"></div></div>
+            <div class="ms-side">
+              <section class="rs-card ms-pad"><h2>{{ text_would }}</h2><div id="wgms-would" aria-live="polite"></div></section>
+              <section class="rs-card ms-pad" id="wgms-whocard"><h2>{{ text_who }}</h2><div id="wgms-who"></div></section>
+              <section class="rs-card ms-pad"><h2>{{ text_rules }}</h2><div id="wgms-rules"></div></section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-page="people" hidden>
+        <div class="rs-two ms-first ms-people">
+          <section class="rs-card"><header><h2>{{ text_people }}</h2><a class="btn2 bare" id="wgms-export"><i class="fa fa-download" aria-hidden="true"></i><span>{{ button_export }}</span></a></header>
+            <div class="ms-flush"><div class="ms-filter"><div class="rs-seg" id="wgms-pstatus" role="group" aria-label="{{ text_people }}"></div><div class="rs-filter rs-find"><label for="wgms-pfind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgms-pfind" maxlength="96" aria-label="{{ js_search }}" placeholder="{{ js_search }}"></div></div><div id="wgms-pchips" class="ms-chips"></div><div id="wgms-undo"></div><div id="wgms-pbar" class="ms-pbar" role="status" hidden></div><div id="wgms-people"></div></div></section>
+          <div>
+            <section class="rs-card"><header><h2>{{ text_groups }}</h2><span id="wgms-groupnew"></span></header><div id="wgms-groups" class="ms-flush"></div></section>
+            <section class="rs-card rs-gap" id="wgms-newscard" hidden><div class="ms-pad"><p id="wgms-newstext"></p><div class="rs-acts ms-foot"><button type="button" class="btn2" id="wgms-customers">{{ button_customers }}</button></div></div></section>
+            <section class="rs-card rs-gap ms-pad" id="wgms-bringbox"><h2>{{ text_bring }}</h2><div class="rs-seg ms-top" id="wgms-bringwhat" role="group" aria-label="{{ text_bring }}"></div>
+              <div class="field ms-top"><label for="wgms-bringlist">{{ entry_list }}</label><textarea id="wgms-bringlist" rows="5" placeholder="{{ help_list_example }}" spellcheck="false"></textarea><small class="quiet" id="wgms-bringhelp"></small></div>
+              <div class="field" id="wgms-noterow"><label for="wgms-note">{{ entry_note }}</label><input id="wgms-note" maxlength="200" placeholder="{{ help_note_example }}"></div>
+              <label class="tick ms-tick" id="wgms-agreedrow"><input type="checkbox" id="wgms-agreed">{{ text_agreed }}</label>
+              <div class="rs-acts ms-foot"><button type="button" class="btn2" id="wgms-bring">{{ button_bring }}</button></div><p class="quiet" id="wgms-bringstate" role="status"></p></section>
+            <section class="rs-card rs-gap" id="wgms-whycard" hidden><header><h2>{{ text_reasons }}</h2></header><div id="wgms-whys"></div></section>
+          </div>
+        </div>
+      </div>
+
+      <div data-page="delivery" hidden>
+        <section class="rs-card ms-hero" id="wgms-dhero"></section>
+        <div class="rs-two">
+          <div>
+            <section class="rs-card"><header><h2>{{ text_findings }}</h2><span class="ms-looked"><button type="button" class="btn2 bare" id="wgms-look"><i class="fa fa-refresh" aria-hidden="true"></i><span>{{ button_look }}</span></button></span></header><div id="wgms-findings" class="ms-flush"></div></section>
+            <section class="rs-card rs-gap"><header><h2>{{ text_undelivered }}</h2><span id="wgms-uall"></span></header><div id="wgms-undelivered" class="ms-flush"></div></section>
+          </div>
+          <div>
+            <section class="rs-card ms-pad"><h2>{{ text_testmail }}</h2><div class="field ms-top"><label for="wgms-tto">{{ entry_to }}</label><input id="wgms-tto" type="email" maxlength="96" autocomplete="email"></div><div class="rs-acts ms-foot"><button type="button" class="btn2" id="wgms-tsend">{{ button_test_mail }}</button></div><div id="wgms-tstate" role="status"></div></section>
+            <section class="rs-card ms-pad rs-gap"><h2>{{ text_sending }}</h2><div id="wgms-ran"></div>
+              <details class="ms-fold ms-top"><summary>{{ text_speed }}</summary><div id="wgms-sendset"><div class="ms-pair"><div class="field"><label for="wgms-hour">{{ entry_hour }}</label><input type="number" id="wgms-hour" min="1" max="10000"></div><div class="field"><label for="wgms-portion">{{ entry_portion }}</label><input type="number" id="wgms-portion" min="1" max="500"></div></div><small class="quiet">{{ help_hour }}</small>
+              <label class="tick ms-tick"><input type="checkbox" id="wgms-traffic">{{ entry_traffic }}</label><small class="quiet" id="wgms-traffichelp"></small>
+              <div class="field"><label>{{ text_cron }}</label><code id="wgms-cron"></code><small class="quiet">{{ text_cron_help }}</small></div>
+              <div class="rs-acts ms-foot"><button type="button" class="btn2 main" id="wgms-savesend">{{ button_save }}</button></div></div></details></section>
+          </div>
+        </div>
+        <details class="rs-count"><summary>{{ text_counted }}</summary><ul><li id="wgms-looked" hidden></li><li>{{ text_d_same }}</li><li>{{ text_d_checked }}</li><li>{{ text_dns_note }}</li><li>{{ text_bounce }}</li>{% if older %}<li id="wgms-was">{{ text_was }}</li>{% endif %}</ul></details>
+      </div>
+
+      <div data-page="settings" hidden>
+        <div class="rs-key">
+          <div>
+            <section class="rs-card ms-setting" id="wgms-blockbox"><details open><summary><h2>{{ text_block_title }}</h2></summary><div class="ms-in"><p class="quiet">{{ text_block_help }}</p><div id="wgms-blockview" class="ms-top"></div>
+              <label class="tick ms-tick"><input type="checkbox" id="wgms-block">{{ entry_block }}</label>
+              <div class="field"><label for="wgms-btitle">{{ entry_title }}</label><input id="wgms-btitle" maxlength="100"></div>
+              <div class="field"><label for="wgms-btext">{{ entry_text }}</label><input id="wgms-btext" maxlength="200"></div>
+              <div class="ms-pair"><div class="field"><label for="wgms-bbutton">{{ entry_button }}</label><input id="wgms-bbutton" maxlength="30"></div><div class="field"><label for="wgms-bcolor">{{ entry_color }}</label><input type="color" id="wgms-bcolor"></div></div>
+              <button type="button" class="btn2" id="wgms-saveblock">{{ button_save }}</button></div></details></section>
+            <section class="rs-card rs-gap ms-setting" id="wgms-wordbox"><details><summary><h2>{{ text_words }}</h2></summary><div class="ms-in"><p class="quiet">{{ text_words_help }}</p><div class="rs-seg ms-top" id="wgms-wlang" role="group" aria-label="{{ text_language }}"></div><div id="wgms-words"></div><button type="button" class="btn2" id="wgms-savewords">{{ button_save }}</button></div></details></section>
+          </div>
+          <div>
+            
+            <section class="rs-card rs-gap ms-setting" id="wgms-limits"><details><summary><h2>{{ text_limits }}</h2></summary><div class="ms-in">
+              <div class="field"><label for="wgms-gap">{{ entry_gap }}</label><input type="number" id="wgms-gap" min="0" max="720"><small class="quiet">{{ help_gap }}</small></div>
+              <div class="field"><label for="wgms-after">{{ entry_after }}</label><input type="number" id="wgms-after" min="0" max="60"><small class="quiet">{{ help_after }}</small></div>
+              <div class="field"><label for="wgms-owner">{{ entry_owner }}</label><input type="email" id="wgms-owner" maxlength="96"><small class="quiet">{{ help_owner }}</small></div>
+              <div class="field"><label for="wgms-keep">{{ entry_keep }}</label><input type="number" id="wgms-keep" min="90" max="3650"><small class="quiet">{{ help_keep }}</small></div>
+              <button type="button" class="btn2" id="wgms-savelimits">{{ button_save }}</button></div></details></section>
+            <section class="rs-card rs-gap ms-setting" id="wgms-statebox"><details><summary><h2>{{ text_states }}</h2></summary><div class="ms-in"><p class="quiet">{{ text_states_help }}</p><div id="wgms-states" class="ms-states"></div><button type="button" class="btn2" id="wgms-savestates">{{ button_save }}</button></div></details></section>
+            <section class="rs-card rs-gap ms-setting"><details><summary><h2>{{ text_kept }}</h2></summary><div class="ms-in"><ul id="wgms-kept" class="ms-kept"></ul><p class="quiet">{{ text_copy }}</p><p class="quiet ms-under">{{ text_leave }}</p><p class="quiet ms-under" id="wgms-places"></p><div id="wgms-older" class="quiet"></div></div></details></section>
+            <section class="rs-card rs-gap ms-setting" id="wgms-wipebox"><details><summary><h2>{{ text_wipe }}</h2></summary><div class="ms-in"><p class="quiet">{{ js_wipe_text }}</p><button type="button" class="btn2 danger" id="wgms-wipe">{{ button_wipe }}</button></div></details></section>
+          </div>
+        </div>
+      </div>
+      <p class="quiet rs-foot">{{ heading_title }}{{ ' ' }}{{ version }}</p>
+      <p class="quiet rs-check" id="wgms-check" hidden data-wg-check data-on="{{ wg_check_on|e('html_attr') }}" data-off="{{ wg_check_off|e('html_attr') }}"><span data-state></span><button type="button" class="btn2 bare" data-switch data-label-off="{{ wg_check_switch_off|e('html_attr') }}" data-label-on="{{ wg_check_switch_on|e('html_attr') }}"></button></p>
+    </div>
+    <dialog id="wgms-dialog" aria-labelledby="wgms-dtitle"><form method="dialog" novalidate><h2 id="wgms-dtitle"></h2><div id="wgms-dbody"></div><p class="err" id="wgms-derror" role="alert" hidden></p><div class="rs-acts" id="wgms-dacts"></div></form></dialog>
+    <dialog id="wgms-drawer" class="rs-side ms-drawer" aria-labelledby="wgms-rtitle"><div class="ms-dhead"><div><h2 id="wgms-rtitle" tabindex="-1"></h2><p class="quiet" id="wgms-rsub"></p></div><button type="button" class="btn2 bare" id="wgms-rclose" aria-label="{{ button_close }}"><i class="fa fa-times" aria-hidden="true"></i></button></div><div id="wgms-rmessage" role="status"></div><div id="wgms-rbody"></div></dialog>
+  </div>
+</div>
+<script type="application/json" id="wgms-setup">{{ setup }}</script>
+<script src="view/javascript/webguard_mail_studio_version.js?v={{ version }}" defer></script>
+{{ footer }}

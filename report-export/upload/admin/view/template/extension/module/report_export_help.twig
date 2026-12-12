@@ -1,0 +1,13 @@
+{# OpenCart 3.0.3.3 and older drop the white space in front of a value on PHP 7.4 and later. A space that has to stay is therefore written as a value of its own. #}<div class="modal fade" id="modal-report-export-help" tabindex="-1" role="dialog" aria-labelledby="report-export-help-title">
+ <div class="modal-dialog re-guide-dialog" role="document"><div class="modal-content">
+  <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button><h4 class="modal-title" id="report-export-help-title">Report Export help</h4></div>
+  <div class="modal-body">
+   <ol class="re-guide-steps"><li><strong>Choose</strong> Sales, Orders, Customers or Products.</li><li><strong>Refine</strong> columns, dates and filters.</li><li><strong>Export</strong> Excel or CSV. Save favorites for next time.</li></ol>
+   <details class="re-guide-notes"><summary>Field settings and report definitions</summary><p><strong>Field visibility:</strong> personal options, not current columns.</p><p><strong>Sales revenue:</strong> item price plus tax; excludes shipping.</p><p><strong>Customer dates:</strong> registrations, not purchase dates.</p></details>
+   <hr />
+   <h5>Support</h5><p>Questions or a problem with Report Export? Email <a href="mailto:{{ support_email|e('html_attr') }}">{{ support_email|e }}</a>. Please include your OpenCart and PHP versions, and leave out customer data.</p><p>Guides, FAQ and changelog: <a href="https://webguardservices.com/extensions/report-export" target="_blank" rel="noopener noreferrer">webguardservices.com/extensions/report-export</a></p>{% if report_export_version %}<p class="re-help-version">{{ text_version }}{{ ' ' }}{{ report_export_version|e }}. <a href="https://webguardservices.com/extensions/report-export?installed={{ report_export_version|url_encode }}" target="_blank" rel="noopener noreferrer">{{ text_check_version }}</a></p>{% endif %}
+   <label class="re-hints-control"><input type="checkbox" id="re-hints-enabled" data-scope="{{ news_scope|e('html_attr') }}" /> Show short hover hints</label>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-default" data-dismiss="modal">Close</button></div>
+ </div></div>
+</div>

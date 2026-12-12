@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+  <name>Report Export (Excel / CSV)</name>
+  <code>report_export</code>
+  <version>3.2.11</version>
+  <author>webguardservices</author>
+  <link>https://webguardservices.com</link>
+  <file path="admin/controller/common/footer.php">
+    <operation>
+      <search><![CDATA[return $this->load->view('common/footer', $data);]]></search>
+      <add position="replace"><![CDATA[
+		$report_export_tables = $this->load->controller('extension/module/report_export/footer');
+		$report_export_tables = is_string($report_export_tables) ? $report_export_tables : '';
+		$html = $this->load->view('common/footer', $data);
+
+		if ($report_export_tables !== '') {
+			$html = str_replace('</body>', $report_export_tables . '</body>', $html);
+		}
+
+		return $html;
+]]></add>
+    </operation>
+  </file>
+  <file path="admin/controller/common/column_left.php">
+    <operation>
+      <search><![CDATA[if ($this->user->hasPermission('access', 'report/online')) {]]></search>
+      <add position="before"><![CDATA[			if ($this->user->hasPermission('access', 'extension/report/report_builder') && $this->user->hasPermission('access', 'report/report') && $this->config->get('module_report_export_status') && $this->config->get('report_report_builder_status')) {
+				$report[] = array(
+					'name'	   => 'Report Export',
+					'href'     => $this->url->link('report/report', 'user_token=' . $this->session->data['user_token'] . '&code=report_builder', true),
+					'children' => array()
+				);
+			}
+
+			]]></add>
+    </operation>
+  </file>
+  <file path="admin/controller/report/report.php">
+    <operation>
+      <search><![CDATA[array_multisort($sort_order, SORT_ASC, $data['reports']);]]></search>
+      <add position="after"><![CDATA[
+		if (isset($this->request->get['code']) && $this->request->get['code'] === 'report_builder') {
+			$data['heading_title'] = 'Report Export';
+			$this->document->setTitle('Report Export');
+		}
+		$report_excluded = array('report_builder');
+		$data['reports'] = array_values(array_filter($data['reports'], function($report) use ($report_excluded) {
+			return !in_array($report['code'], $report_excluded, true);
+		}));
+]]></add>
+    </operation>
+  </file>
+  <file path="admin/view/template/report/report.twig">
+    <operation>
+      <search><![CDATA[    <div class="panel panel-default">]]></search>
+      <add position="before"><![CDATA[    {% if code != 'report_builder' %}
+]]></add>
+    </operation>
+    <operation>
+      <search><![CDATA[    <div>{{ report }}</div>]]></search>
+      <add position="before"><![CDATA[    {% endif %}
+]]></add>
+    </operation>
+  </file>
+</modification>

@@ -1,0 +1,73 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="rs" id="wgps">
+    <div class="rs-top"><div class="rs-in rs-top-row">
+      <div class="rs-name"><span class="rs-brand"><i class="fa fa-tags" aria-hidden="true"></i></span><h1>{{ text_name }}</h1></div>
+      <nav class="rs-tabs" aria-label="{{ text_name }}">
+        <a href="#edit" data-tab="edit" aria-current="page">{{ tab_edit }}</a>
+        <a href="#many" data-tab="many">{{ tab_many }}</a>
+        <a href="#files" data-tab="files">{{ tab_files }}</a>
+        <a href="#plan" data-tab="plan">{{ tab_plan }}</a>
+        <a href="#history" data-tab="history">{{ tab_history }}</a>
+        <a href="#settings" data-tab="settings">{{ tab_settings }}</a>
+      </nav>
+      <button type="button" class="btn2 lime" id="wgps-review" disabled><i class="fa fa-check-square-o" aria-hidden="true"></i><span>{{ js_review }}</span></button>
+      <span class="wg-help" data-help></span>
+    </div></div>
+    <div class="rs-in">
+      <div class="rs-update" id="wgps-update" role="status" hidden data-wg-update data-installed="{{ version|e('html_attr') }}" data-feed="https://webguardservices.com/extensions/products/latest.json" data-key="webguard_products_studio">
+        <span><b>{{ wg_update_name|e }}{{ ' ' }}<span data-latest></span>{{ ' ' }}{{ wg_update_available|e }}</b>{{ ' ' }}{{ wg_update_installed|format(version)|e }}</span>
+        <a class="btn2" href="https://www.opencart.com/index.php?route=marketplace/extension/info&amp;extension_id=51174" target="_blank" rel="noopener noreferrer">{{ wg_update_get|e }}</a>
+      </div>
+      <div id="wgps-message" role="status" aria-live="polite"></div>
+      {% if not reading %}
+      <section class="rs-card"><div class="rs-empty"><i class="fa fa-lock" aria-hidden="true"></i><h2>{{ text_noaccess }}</h2><p>{{ text_noaccess_help }}</p></div></section>
+      {% else %}
+      <div data-page="edit">
+        <div class="rs-bar ps-asofbar"><div class="ps-facts" id="wgps-facts" aria-label="{{ text_facts }}"></div><div class="wg-when"><span class="rs-asof" id="wgps-asof"></span><button type="button" class="wg-sign" id="wgps-counted" aria-haspopup="dialog" aria-label="{{ text_counted }}" title="{{ text_counted }}"><i class="fa fa-info-circle" aria-hidden="true"></i></button></div></div>
+        <div class="ps-start" id="wgps-first" hidden><i class="fa fa-pencil" aria-hidden="true"></i><span>{{ js_first }}</span><button type="button" class="rs-x" id="wgps-firstx" aria-label="{{ js_close }}"><i class="fa fa-times" aria-hidden="true"></i></button></div>
+        <section class="rs-card ps-sheet">
+          <div class="rs-filters" id="wgps-filters">
+            <div class="rs-filter rs-find"><label for="wgps-find"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgps-find" maxlength="100" autocomplete="off" aria-label="{{ js_search }}" placeholder="{{ js_search }}"></div>
+            <div class="rs-filter" data-menu><label for="wgps-category">{{ field_category }}</label><select id="wgps-category"></select></div>
+            <div class="rs-filter" data-menu><label for="wgps-status">{{ field_status }}</label><select id="wgps-status"></select></div>
+            <div class="rs-filter" data-menu><label for="wgps-stock">{{ field_quantity }}</label><select id="wgps-stock"></select></div>
+            <details class="rs-filter" id="wgps-more"><summary><span>{{ js_more }}</span></summary><div class="rs-pop ps-more" id="wgps-morebox"></div></details>
+            <details class="rs-filter" id="wgps-cols"><summary><span>{{ js_columns }}</span> <b id="wgps-coln"></b></summary><div class="rs-pop ps-colpop" id="wgps-colbox"></div></details>
+            <details class="rs-filter ps-right" id="wgps-views"><summary><span>{{ js_views }}</span> <b id="wgps-viewn"></b></summary><div class="rs-pop" id="wgps-viewbox"></div></details>
+          </div>
+          <div class="ps-chips" id="wgps-chips" hidden></div>
+          <div class="ps-chosen" id="wgps-chosen" hidden></div>
+          <div id="wgps-sheet"></div>
+          <div class="ps-foot">
+            <div class="ps-pages" id="wgps-pages"></div>
+            <div class="ps-sum quiet" id="wgps-sum"></div>
+            <div class="ps-draft" id="wgps-draft"></div>
+            <details class="rs-filter ps-keys" id="wgps-keys"><summary><i class="fa fa-keyboard-o" aria-hidden="true"></i><span>{{ js_keys }}</span></summary><div class="rs-pop" id="wgps-keybox"></div></details>
+          </div>
+        </section>
+        <p class="quiet ps-hint" id="wgps-hint" aria-live="polite"></p>
+      </div>
+      <div data-page="many" hidden><div class="rs-two ps-top"><section class="rs-card"><header><h2>{{ js_m_which }}</h2></header><div><div id="wgps-mwhich"></div><h2 class="ps-h">{{ js_m_what }}</h2><div id="wgps-mwhat"></div><p class="err" id="wgps-merror" role="alert" hidden></p><div class="rs-acts ps-acts"><button type="button" class="btn2 main" id="wgps-mgo">{{ js_m_go }}</button></div></div></section><section class="rs-card"><header><h2>{{ js_m_example }}</h2></header><div id="wgps-mexample"></div></section></div></div>
+      <div data-page="files" hidden><div class="rs-two ps-top ps-even"><section class="rs-card"><header><h2>{{ js_f_load }}</h2></header><div id="wgps-load"></div></section><section class="rs-card"><header><h2>{{ js_f_out }}</h2></header><div id="wgps-out"></div></section></div></div>
+      <div data-page="plan" hidden><section class="rs-card"><header><h2 id="wgps-month"></h2><div class="rs-acts"><button type="button" class="btn2" id="wgps-prev" aria-label="{{ js_prevmonth }}"><i class="fa fa-angle-left" aria-hidden="true"></i></button><button type="button" class="btn2" id="wgps-today">{{ js_thismonth }}</button><button type="button" class="btn2" id="wgps-next" aria-label="{{ js_nextmonth }}"><i class="fa fa-angle-right" aria-hidden="true"></i></button><button type="button" class="btn2 main" id="wgps-newplan">{{ js_newplan }}</button></div></header><div id="wgps-calendar"></div></section><section class="rs-card"><header><h2>{{ js_plans }}</h2></header><div id="wgps-plans" class="ps-list0"></div></section><p class="quiet ps-hint" id="wgps-zone"></p></div>
+      <div data-page="history" hidden>
+        <div class="rs-bar ps-bar"><div class="rs-seg" role="group" aria-label="{{ tab_history }}"><button type="button" data-seg="here" aria-pressed="true">{{ js_h_here }}</button><button type="button" data-seg="log" aria-pressed="false">{{ js_h_log }}</button></div></div>
+        <section class="rs-card rs-filters"><div class="rs-filter rs-find"><label for="wgps-hfind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgps-hfind" maxlength="100" aria-label="{{ js_h_find }}" placeholder="{{ js_h_find }}"></div><div class="rs-filter"><label for="wgps-hkind">{{ js_h_kind }}</label><select id="wgps-hkind"></select></div></section>
+        <section class="rs-card ps-gap"><div id="wgps-history" class="ps-list0"></div></section><div class="quiet ps-hint" id="wgps-began"></div>
+      </div>
+      <div data-page="settings" hidden><div class="rs-key"><section class="rs-card"><h2>{{ js_set }}</h2><div id="wgps-settings"></div></section><div></div></div>
+        <details class="rs-card wg-more" id="wgps-moreset"><summary><i class="fa fa-sliders" aria-hidden="true"></i><span>{{ text_more }}</span></summary><div class="wg-moregrid"><section id="wgps-others"></section><section id="wgps-cronbox" hidden><h2>{{ text_cron }}</h2><p class="quiet">{{ js_cron_help }}</p><code id="wgps-cron"></code></section><section><h2>{{ js_kept }}</h2><div id="wgps-kept"></div></section><section id="wgps-wipebox"><h2>{{ text_wipe }}</h2><p class="quiet">{{ text_wipe_help }}</p><button type="button" class="btn2 danger" id="wgps-wipe">{{ text_wipe }}</button></section></div></details></div>
+      <div data-page="review" hidden><div id="wgps-rhead"></div><section class="rs-card ps-gap" id="wgps-rcard"><div class="ps-chips" id="wgps-rchips"></div><div id="wgps-rlist"></div></section></div>
+      {% endif %}
+      <p class="quiet rs-foot">{{ heading_title }}{{ ' ' }}{{ version }}</p>
+      <p class="quiet rs-check" id="wgps-check" hidden data-wg-check data-on="{{ wg_check_on|e('html_attr') }}" data-off="{{ wg_check_off|e('html_attr') }}"><span data-state></span><button type="button" class="btn2 bare" data-switch data-label-off="{{ wg_check_switch_off|e('html_attr') }}" data-label-on="{{ wg_check_switch_on|e('html_attr') }}"></button></p>
+    </div>
+    <dialog id="wgps-how" class="wg-how" aria-labelledby="wgps-howname"><h2 id="wgps-howname" tabindex="-1">{{ text_counted }}</h2><ul><li id="wgps-countfine"></li><li>{{ text_count_1 }}</li><li>{{ text_count_2 }}</li><li>{{ text_count_3 }}</li><li id="wgps-countgroup"></li><li>{{ text_count_4 }}</li></ul><div class="rs-acts"><button type="button" class="btn2" id="wgps-howclose">{{ js_close }}</button></div></dialog>
+    <dialog id="wgps-dialog" class="ps-wide" aria-labelledby="wgps-dname"><form method="dialog" novalidate><h2 id="wgps-dname"></h2><div id="wgps-dbody"></div><p class="err" id="wgps-derror" role="alert" hidden></p><div class="rs-acts"><button type="button" class="btn2" id="wgps-dcancel">{{ button_cancel }}</button><button type="submit" class="btn2 main" id="wgps-dsave">{{ js_take }}</button></div></form></dialog>
+    <dialog id="wgps-side" class="rs-side ps-side" aria-labelledby="wgps-sname"><div class="ps-sidehead"><h2 id="wgps-sname"></h2><button type="button" class="btn2 bare" id="wgps-sclose" aria-label="{{ js_close }}"><i class="fa fa-times" aria-hidden="true"></i></button></div><div id="wgps-sbody"></div></dialog>
+  </div>
+</div>
+<script type="application/json" id="wgps-setup">{{ setup }}</script>
+<script src="view/javascript/webguard_products_studio_version.js?v={{ version }}" defer></script>
+{{ footer }}

@@ -1,0 +1,119 @@
+{# OpenCart 3.0.3.3 and older drop the white space in front of a value on PHP 7.4 and later. A space that has to stay is therefore written as a value of its own. #}
+{% autoescape 'html' %}
+{% macro help(topic, text) %}<span hidden class="re-tip-source" data-re-topic="{{ topic|e('html_attr') }}" data-re-help="{{ text|e('html_attr') }}"></span>{% endmacro %}
+{% import _self as ui %}
+
+<link rel="stylesheet" href="view/stylesheet/report_builder.css?v=3.2.11" />
+<link rel="stylesheet" href="view/stylesheet/report_export_ui.css?v=3.2.11" />
+<div id="re-version-notice" class="alert alert-info re-version-notice" role="status" hidden data-enabled="{{ update_check ? '1' : '0' }}" data-installed="{{ report_export_version|e('html_attr') }}" data-feed="https://webguardservices.com/extensions/report-export/latest.json" data-scope="{{ news_scope|e('html_attr') }}">
+  <span><strong>{{ text_update_name }} <span data-latest></span>{{ ' ' }}{{ text_update_available }}</strong>{{ ' ' }}{{ text_update_installed }}{{ ' ' }}{{ report_export_version }}.</span>
+  <span class="re-version-actions"><a class="btn btn-primary btn-sm" href="https://webguardservices.com/extensions/report-export?installed={{ report_export_version|url_encode }}#changelog" target="_blank" rel="noopener noreferrer">{{ button_update_notes }}</a> <a class="btn btn-default btn-sm" href="mailto:{{ support_email|e('html_attr') }}?subject=Report%20Export%20{{ report_export_version|url_encode }}">{{ button_update_contact }}</a> <button type="button" class="btn btn-link btn-sm" data-later>{{ button_update_later }}</button></span>
+</div>
+<div id="filter-report" data-token="{{ user_token }}" data-saved-id="{{ saved_id }}" data-ask-name="{{ text_ask_name }}" data-confirm-delete="{{ text_confirm_delete }}" data-option-fields="{{ option_fields_json }}" data-option-totals="{{ option_totals_json }}">
+  <div class="panel panel-default">
+    <div class="panel-body">
+      <div class="rb-topbar">
+        <input type="hidden" name="filter_page_size" value="{{ page_size }}" />
+        <input type="hidden" name="filter_source" value="{{ filter_source }}" />
+        <input type="hidden" name="filter_fields" value="{{ filter_fields }}" />
+        <input type="hidden" name="filter_totals" value="{{ filter_totals }}" />
+        <input type="hidden" name="filter_sort" value="{{ filter_sort }}" />
+        <input type="hidden" name="filter_dir" value="{{ filter_dir }}" />
+        <input type="hidden" name="filter_order" value="{{ filter_order }}" />
+        <input type="hidden" name="filter_template" value="{{ filter_template }}" />
+        <div class="rb-report-select"><label for="rb-template">Report</label><select id="rb-template" class="form-control"><option value="">Custom report</option>{% for template in templates %}<option value="{{ template.key }}" title="{{ template.description }}"{% if template.key == filter_template %} selected{% endif %}>{{ template.name }}</option>{% endfor %}</select></div>
+      </div>
+
+        <div class="rb-source-toolbar"><div class="btn-group rb-sources">
+          {% for item in sources %}
+          <button type="button" class="btn btn-default{% if item.selected %} active{% endif %}" data-source="{{ item.key }}"><i class="fa{{ ' ' }}{{ item.icon }}"></i>{{ ' ' }}{{ item.label }}</button>
+          {% endfor %}
+        </div>
+        <div class="rb-toolbar-actions"><button type="button" class="btn btn-default btn-sm" id="rb-options"><i class="fa fa-cog" aria-hidden="true"></i>{{ ' ' }}{{ options_button }}</button>{{ ui.help('Field visibility', 'Personal field choices only. Current report columns and other users are unchanged.') }}<button type="button" class="btn btn-default re-guide-open" data-toggle="modal" data-target="#modal-report-export-help" aria-label="Report Export help" title="Help">?</button></div></div>
+      <details class="rb-controls-disclosure" id="rb-controls-disclosure" open><summary>Fields &amp; filters</summary><div class="rb-controls-body">        <div class="rb-saved">
+          
+          <select aria-label="Your saved reports" id="rb-saved" class="form-control">
+            <option value="">{{ text_saved }}</option>
+            {% for item in saved_list %}
+            <option value="{{ item.report_builder_saved_id }}"{% if item.report_builder_saved_id == saved_id %} selected="selected"{% endif %}>{{ item.name }}</option>
+            {% endfor %}
+          </select>
+          {% if can_modify %}
+          <button type="button" id="rb-save" class="btn btn-default" title="{{ button_save_report }}"><i class="fa fa-star-o"></i></button>
+          {% if saved_id %}
+          <button type="button" id="rb-update" class="btn btn-default" title="{{ button_update_saved }}"><i class="fa fa-refresh"></i></button>
+          <button type="button" id="rb-delete" class="btn btn-default" title="{{ button_delete_saved }}"><i class="fa fa-trash-o"></i></button>
+          {% endif %}
+          {% endif %}
+        </div>      <div class="rb-row">
+        <span class="rb-label">{{ entry_rows }}</span><div class="rb-pills" data-toggle="buttons">{% for item in dims %}<label class="btn btn-default btn-sm rb-field-option{% if not item.visible %} rb-option-hidden{% endif %}{% if item.checked %} active{% endif %}"><input type="checkbox" class="rb-field" value="{{ item.key }}"{% if item.checked %} checked="checked"{% endif %} />{{ ' ' }}{{ item.label }}</label>{% endfor %}</div>
+      </div>
+      <div class="rb-row">
+        <span class="rb-label">{{ entry_totals }}{{ ' ' }}{{ ui.help('Report amounts', filter_source == 'order_lines' or filter_source == 'products' ? 'Item price plus tax, multiplied by quantity. Excludes shipping and order-level adjustments; not profit.' : (filter_source == 'orders' ? 'Saved order totals. Average order is total divided by order count.' : 'Saved totals across assigned-status orders. Registration dates do not limit purchase history.')) }}</span><div class="rb-pills" data-toggle="buttons">{% for item in measures %}<label class="btn btn-default btn-sm rb-total-option{% if not item.visible %} rb-option-hidden{% endif %}{% if item.checked %} active{% endif %}"><input type="checkbox" class="rb-total" value="{{ item.key }}"{% if item.checked %} checked="checked"{% endif %} />{{ ' ' }}{{ item.label }}</label>{% endfor %}</div>
+      </div>
+
+      <p class="rb-notice text-warning" role="status" aria-live="polite"></p>
+      <div class="rb-filters">
+        {% if focus_options|length > 1 %}<select class="form-control" aria-label="Report focus" name="filter_focus">{% for key, label in focus_options %}<option value="{{ key }}"{% if key == filter_focus %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>{% else %}<input type="hidden" name="filter_focus" value="" />{% endif %}
+        <label class="rb-threshold{% if filter_focus != 'low_stock' %} hidden{% endif %}">Stock at or below <input class="form-control" type="number" min="0" max="1000000" name="filter_threshold" value="{{ filter_threshold }}" aria-label="Stock threshold" /></label>
+        <span class="rb-period-label">{{ date_label }}</span>
+        <span class="rb-filter-help"><select aria-label="Date range" name="filter_range" id="input-range" class="form-control">
+          {% for item in ranges %}
+          <option value="{{ item.key }}"{% if item.selected %} selected="selected"{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>{{ ui.help('Date range', filter_source == 'customers' ? 'Filters registrations, not purchase dates. Spending still covers assigned-status order history.' : (filter_source == 'products' ? 'Dates limit sales figures. Products without sales can still appear.' : 'Order creation dates. Start and end dates are included.')) }}</span>
+        <div class="rb-custom{% if not range_custom %} hidden{% endif %}">
+          <span class="input-group date rb-date-group"><input type="text" name="filter_date_start" value="{{ filter_date_start }}" placeholder="{{ entry_from }}" data-date-format="YYYY-MM-DD" class="form-control rb-date" /><span class="input-group-btn"><button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button></span></span>
+          <span class="input-group date rb-date-group"><input type="text" name="filter_date_end" value="{{ filter_date_end }}" placeholder="{{ entry_to }}" data-date-format="YYYY-MM-DD" class="form-control rb-date" /><span class="input-group-btn"><button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button></span></span>
+        </div>
+        {% if has_status %}
+        <span class="rb-filter-help"><select aria-label="Order status" name="filter_order_status_id" class="form-control">
+          <option value="0">{{ text_all_status }}</option>
+          {% for order_status in order_statuses %}
+          <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == filter_order_status_id %} selected="selected"{% endif %}>{{ order_status.name }}</option>
+          {% endfor %}
+        </select>{{ ui.help('Order status', 'Includes cancelled/refunded statuses; excludes unassigned orders. Choose a status to narrow results.') }}</span>
+        {% endif %}
+        <span class="rb-filter-help"><select class="form-control" aria-label="Period comparison" name="filter_compare"><option value="0"{% if not filter_compare %} selected{% endif %}>No period comparison</option><option value="1"{% if filter_compare %} selected{% endif %}>Compare previous period</option></select>{{ ui.help('Period comparison', 'Previous period of equal length, with the same filters. Custom comparisons need both dates.') }}</span>
+        <span class="rb-search"><i class="fa fa-search"></i><input type="text" aria-label="Search reports" maxlength="200" name="filter_search" value="{{ filter_search }}" class="form-control" /></span>
+      </div></div></details>
+    </div>
+  </div>
+</div>
+
+<div class="panel panel-default">
+  <div class="panel-body" id="rb-results">{{ results_html|raw }}</div>
+</div>
+
+<div class="modal fade" id="modal-rb-save" data-required="{{ favorite_required }}" data-failed="{{ favorite_failed }}" tabindex="-1" role="dialog" aria-labelledby="rb-save-title">
+ <div class="modal-dialog modal-sm" role="document"><div class="modal-content"><form id="rb-save-form" novalidate>
+  <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title" id="rb-save-title">{{ favorite_title }}</h4></div>
+  <div class="modal-body"><div class="form-group" id="rb-name-field"><label for="rb-favorite-name">{{ favorite_name }}</label><input type="text" id="rb-favorite-name" class="form-control" maxlength="120" autocomplete="off" required aria-describedby="rb-save-error" /><p id="rb-save-error" class="text-danger" role="alert" hidden></p></div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-default" data-dismiss="modal">{{ favorite_cancel }}</button><button type="submit" id="rb-save-submit" class="btn btn-primary" data-label="{{ favorite_save }}" data-saving="{{ favorite_saving }}">{{ favorite_save }}</button></div>
+ </form></div></div>
+</div>
+
+<div class="modal fade" id="modal-rb-options" tabindex="-1" role="dialog" aria-labelledby="rb-options-title" data-error="{{ options_failed }}">
+ <div class="modal-dialog" role="document"><div class="modal-content"><form id="rb-options-form">
+  <div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title" id="rb-options-title">{{ options_title }}</h4></div>
+  <div class="modal-body"><p class="text-muted">Choose your available fields. Current report columns stay unchanged.</p>
+   <ul class="nav nav-tabs rb-settings-tabs" role="tablist">{% for source in option_sources %}<li{% if source.active %} class="active"{% endif %} role="presentation"><a id="rb-settings-tab-{{ source.key }}" href="#rb-settings-{{ source.key }}" data-toggle="tab" role="tab" aria-controls="rb-settings-{{ source.key }}" aria-selected="{% if source.active %}true{% else %}false{% endif %}"{% if not source.active %} tabindex="-1"{% endif %}>{{ source.label }}</a></li>{% endfor %}</ul>
+   <div class="rb-bulk-tools"><label for="rb-options-select-all"><input type="checkbox" id="rb-options-select-all" /> Select all in this tab</label><span class="rb-visible-count" aria-live="polite"></span></div>
+   <div class="tab-content">{% for source in option_sources %}<div class="tab-pane{% if source.active %} active{% endif %} rb-settings-source" id="rb-settings-{{ source.key }}" role="tabpanel" aria-labelledby="rb-settings-tab-{{ source.key }}" data-source="{{ source.key }}" data-fields="{{ source.preferences.fields|json_encode }}" data-totals="{{ source.preferences.totals|json_encode }}">
+    <fieldset><legend>{{ entry_rows }}</legend><div class="rb-field-groups">{% for group in source.groups %}<h5 class="rb-field-group-label">{{ group.label }}</h5><div class="rb-options-grid">{% for key, definition in group.items %}<label><input type="checkbox" class="rb-setting-field" value="{{ key }}" /> <span>{{ definition[0] }}</span><small class="rb-in-use" hidden>{{ options_in_use }}</small></label>{% endfor %}</div>{% endfor %}</div></fieldset>
+    <fieldset><legend>{{ entry_totals }}</legend><div class="rb-options-grid">{% for key, definition in source.totals %}<label><input type="checkbox" class="rb-setting-total" value="{{ key }}" /> <span>{{ definition[0] }}</span><small class="rb-in-use" hidden>{{ options_in_use }}</small></label>{% endfor %}</div></fieldset>
+   </div>{% endfor %}</div><p class="text-muted rb-settings-hint">In-use fields stay visible. Apply saves all four tabs.</p><p class="text-danger" id="rb-options-error" role="alert" hidden></p></div>
+  <div class="modal-footer"><button type="button" class="btn btn-default" data-dismiss="modal">{{ favorite_cancel }}</button><button type="submit" class="btn btn-primary">Apply preferences</button></div>
+ </form></div></div>
+</div>
+
+<div class="re-first" id="re-first">
+  <p><strong>{{ text_first_title }}</strong>{{ ' ' }}{{ text_first_text }}</p>
+  <span class="re-first-actions"><a href="https://webguardservices.com/extensions/first-users?from=report-export" target="_blank" rel="noopener noreferrer" class="btn btn-default" id="re-tell">{{ button_first_tell }}</a><a href="https://www.opencart.com/index.php?route=marketplace/extension/info&amp;extension_id=50488" target="_blank" rel="noopener noreferrer" class="btn btn-default" id="re-rate">{{ button_first_rate }}</a></span>
+</div>
+
+<script src="view/javascript/report_builder.js?v=3.2.11" defer></script>
+<script src="view/javascript/report_export_version.js?v=3.2.11" defer></script>
+<script src="view/javascript/report_export_help.js?v=3.2.11" defer></script>
+{{ help_guide|raw }}
+{% endautoescape %}

@@ -1,0 +1,62 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="rs ho" id="wgho">
+    <div class="rs-top">
+      <div class="rs-in rs-top-row">
+        <div class="rs-name"><span class="rs-brand"><i class="fa fa-shield" aria-hidden="true"></i></span><h1>{{ hub_title }}</h1></div>
+        <div class="ho-find" role="search"><label for="wgho-find" class="sr-only">{{ home_find }}</label><i class="fa fa-search" aria-hidden="true"></i><input id="wgho-find" type="search" autocomplete="off" spellcheck="false" maxlength="60" placeholder="{{ home_find }}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wgho-hits"><kbd aria-hidden="true">/</kbd><div class="ho-hits" id="wgho-hits" hidden></div></div>
+        <div class="rs-acts" id="wgho-quick"></div>
+        <span class="rp-help" id="wgho-help" data-help></span>
+      </div>
+      <div class="rs-in ho-answer" aria-live="polite">
+        <span class="ho-lamp wait" id="wgho-lamp" aria-hidden="true"></span>
+        <div class="w"><h2 id="wgho-answer">{{ home_a_wait }}</h2><div id="wgho-checked"></div></div>
+        <span class="ho-when" id="wgho-when"></span>
+        <button type="button" class="btn2 ho-ghost" id="wgho-refresh" aria-label="{{ home_refresh }}"><i class="fa fa-refresh" aria-hidden="true"></i><span>{{ home_refresh }}</span></button>
+      </div>
+    </div>
+    <div class="rs-in">
+      <div class="rs-update" id="wgho-update" role="status" hidden data-wg-update data-installed="{{ version|e('html_attr') }}" data-feed="https://webguardservices.com/extensions/sales-profit/latest.json" data-key="webguard_report_studio">
+        <span><b>{{ wg_update_name|e }}{{ ' ' }}<span data-latest></span>{{ ' ' }}{{ wg_update_available|e }}</b>{{ ' ' }}{{ wg_update_installed|format(version)|e }}</span>
+        <a class="btn2" href="https://www.opencart.com/index.php?route=marketplace/extension/info&amp;extension_id=51170" target="_blank" rel="noopener noreferrer">{{ wg_update_get|e }}</a>
+      </div>
+      <div id="wgho-message" role="status" aria-live="polite"></div>
+      <section class="rs-card ho-start" id="wgho-startbox" aria-labelledby="wgho-starthead" hidden><header><div class="ho-needshead"><h2 id="wgho-starthead">{{ home_start }}</h2><span class="quiet">{{ home_start_text }}</span></div><span class="rs-acts"><span class="quiet" id="wgho-startof"></span><button type="button" class="btn2 bare" id="wgho-starthide">{{ home_hide }}</button></span></header><ol id="wgho-start"></ol></section>
+      <div class="ho-main">
+        <section class="rs-card ho-sales" id="wgho-sales" aria-label="{{ home_sales }}"></section>
+        <div class="ho-col" id="wgho-col"><section class="rs-card ho-needs" id="wgho-needsbox" aria-labelledby="wgho-needshead" tabindex="-1"><header><h2 id="wgho-needshead">{{ home_needs }}</h2><span id="wgho-later"></span></header><div id="wgho-needs"></div><div id="wgho-putoff" hidden></div></section></div>
+      </div>
+      <section class="rs-card ho-reports" aria-labelledby="wgho-reportshead">
+        <header><div><h2 id="wgho-reportshead">{{ home_quick_title }}</h2></div><a class="btn2 bare" href="{{ self }}#reports">{{ home_quick_all }}</a></header>
+        <div class="ho-report-grid">
+          <a class="ho-report-card" href="{{ self }}#overview"><i class="fa fa-line-chart" aria-hidden="true"></i><span><b>{{ home_quick_sales_title }}</b><small>{{ home_quick_sales_text }}</small></span><i class="fa fa-angle-right" aria-hidden="true"></i></a>
+          <a class="ho-report-card" href="{{ self }}#profit"><i class="fa fa-money" aria-hidden="true"></i><span><b>{{ home_quick_profit_title }}</b><small>{{ home_quick_profit_text }}</small></span><i class="fa fa-angle-right" aria-hidden="true"></i></a>
+          <a class="ho-report-card" href="{{ self }}#stock"><i class="fa fa-cubes" aria-hidden="true"></i><span><b>{{ home_quick_stock_title }}</b><small>{{ home_quick_stock_text }}</small></span><i class="fa fa-angle-right" aria-hidden="true"></i></a>
+          <a class="ho-report-card" href="{{ self }}#builder"><i class="fa fa-table" aria-hidden="true"></i><span><b>{{ home_quick_custom_title }}</b><small>{{ home_quick_custom_text }}</small></span><i class="fa fa-angle-right" aria-hidden="true"></i></a>
+        </div>
+      </section>
+      <section class="rs-card ho-update" aria-labelledby="wgho-updatehead">
+        <header><div><h2 id="wgho-updatehead">{{ home_updates }}</h2></div><span class="ho-update-version">{{ version }}</span></header>
+        <div class="ho-update-body"><p>{{ home_updates_text }}</p><a class="btn2" href="https://webguardservices.com/extensions/sales-profit" target="_blank" rel="noopener noreferrer">{{ home_updates_button }}</a></div>
+      </section>
+      <div class="rs-section"><h2>{{ home_areas }}</h2></div>
+      <div class="ho-areas" id="wgho-areas"></div>
+      <p class="ho-kept quiet" id="wgho-kept" hidden></p>
+      <section class="rs-card ho-story" aria-labelledby="wgho-storyhead"><header><div><h2 id="wgho-storyhead">{{ home_story }}</h2><p class="quiet">{{ home_story_text }}<span class="ho-key" aria-hidden="true"><span><i></i>{{ home_key }}</span><span><i class="bad"></i>{{ home_key_bad }}</span></span></p></div><div class="rs-seg" id="wgho-span" role="group" aria-labelledby="wgho-storyhead"></div></header><div id="wgho-story"></div></section>
+      <section class="rs-card ho-support" aria-labelledby="wgho-supporthead">
+        <span class="ho-support-icon"><i class="fa fa-life-ring" aria-hidden="true"></i></span>
+        <div><h2 id="wgho-supporthead">{{ home_support }}</h2><p>{{ home_support_text }}</p></div>
+        <span class="ho-support-actions">
+          <button type="button" class="btn2 main" id="wgho-support-ask">{{ home_support_help }}</button>
+          <button type="button" class="btn2" id="wgho-support-pack">{{ home_support_pack }}</button>
+        </span>
+      </section>
+      <section class="ho-more" id="wgho-morebox" aria-labelledby="wgho-morehead" hidden><header><h2 id="wgho-morehead">{{ home_more }}</h2><button type="button" class="btn2 bare" id="wgho-hide">{{ home_hide }}</button></header><dl id="wgho-more"></dl><p class="quiet">{{ home_how }}</p></section>
+      <p class="ho-foot quiet"><span>{{ heading_title }} {{ version }}</span><span>{{ home_talk }} <a href="https://webguardservices.com/" target="_blank" rel="noopener noreferrer">{{ home_talk_button }}</a></span></p>
+      <p class="quiet rs-check" id="wgho-check" hidden data-wg-check data-on="{{ wg_check_on|e('html_attr') }}" data-off="{{ wg_check_off|e('html_attr') }}"><span data-state></span><button type="button" class="btn2 bare" data-switch data-label-off="{{ wg_check_switch_off|e('html_attr') }}" data-label-on="{{ wg_check_switch_on|e('html_attr') }}"></button></p>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="wgho-setup">{{ setup }}</script>
+<script src="view/javascript/webguard_report_studio_version.js?v={{ version }}" defer></script>
+{{ footer }}

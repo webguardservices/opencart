@@ -1,0 +1,159 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="rs" id="wgrs">
+    <div class="rs-top"><div class="rs-in rs-top-row">
+      <div class="rs-name"><span class="rs-brand"><i class="fa fa-bar-chart" aria-hidden="true"></i></span><h1>{{ text_name }}</h1></div>
+      <nav class="rs-tabs" aria-label="{{ text_name }}">
+        <a href="{{ self }}#overview" data-tab="overview" aria-current="page">{{ tab_overview }}</a>
+        <a href="{{ self }}#profit" data-tab="profit">{{ tab_profit }}</a>
+        <a href="{{ self }}#stock" data-tab="stock">{{ tab_stock }}</a>
+        <a href="{{ self }}#reports" data-tab="reports">{{ tab_reports }}</a>
+        <a href="{{ self }}#emails" data-tab="emails">{{ tab_emails }}</a>
+        <a href="{{ self }}#settings" data-tab="settings">{{ tab_settings }}</a>
+      </nav>
+      <button type="button" class="btn2 lime" id="wgrs-new" aria-label="{{ button_new }}"><i class="fa fa-plus" aria-hidden="true"></i><span>{{ button_new }}</span></button>
+      <span class="rp-help" id="wgrs-help" data-help></span>
+    </div></div>
+    <div class="rs-in">
+      <div class="rs-update" id="wgrs-update" role="status" hidden data-wg-update data-installed="{{ version|e('html_attr') }}" data-feed="https://webguardservices.com/extensions/sales-profit/latest.json" data-key="webguard_report_studio">
+        <span><b>{{ wg_update_name|e }}{{ ' ' }}<span data-latest></span>{{ ' ' }}{{ wg_update_available|e }}</b>{{ ' ' }}{{ wg_update_installed|format(version)|e }}</span>
+        <a class="btn2" href="https://www.opencart.com/index.php?route=marketplace/extension/info&amp;extension_id=51170" target="_blank" rel="noopener noreferrer">{{ wg_update_get|e }}</a>
+      </div>
+      <div id="wgrs-message" role="status" aria-live="polite"></div>
+
+      <div class="rs-seg rp-switch" id="wgrs-switch" role="group" aria-label="{{ tab_profit }}" hidden></div>
+      <div class="rs-bar rp-bar" id="wgrs-bar" hidden>
+        <div class="rp-range"><b id="wgrs-rangeword"></b></div><span class="rs-asof" id="wgrs-readat"></span><button type="button" class="btn2 bare" id="wgrs-refresh"><i class="fa fa-refresh" aria-hidden="true"></i><span>{{ button_refresh }}</span></button>
+        <div class="rs-seg" id="wgrs-span" role="group" aria-label="{{ entry_period }}"></div>
+        <details class="rs-filter rp-dates" id="wgrs-days"><summary><i class="fa fa-calendar-o" aria-hidden="true"></i><b id="wgrs-daysword"></b></summary><div class="rs-pop">
+          <div class="rp-presets" id="wgrs-presets"></div>
+          <div class="rp-two-days"><div class="field"><label for="wgrs-dfrom">{{ entry_from }}</label><input type="date" id="wgrs-dfrom"></div><div class="field"><label for="wgrs-dto">{{ entry_to }}</label><input type="date" id="wgrs-dto"></div></div>
+          <button type="button" class="btn2 main" id="wgrs-usedays">{{ button_show }}</button>
+          <p class="rp-label">{{ text_compare }}</p>
+          <div id="wgrs-compare" role="radiogroup" aria-label="{{ text_compare }}"></div>
+          <div id="wgrs-cbox" hidden><div class="rp-two-days"><div class="field"><label for="wgrs-cfrom">{{ entry_from }}</label><input type="date" id="wgrs-cfrom"></div><div class="field"><label for="wgrs-cto">{{ entry_to }}</label><input type="date" id="wgrs-cto"></div></div><button type="button" class="btn2" id="wgrs-usecompare">{{ button_show }}</button></div>
+        </div></details>
+      </div>
+
+      <div data-page="overview">
+        <dl class="rs-tiles" id="wgrs-tiles"></dl>
+        <div class="rs-two">
+          <section class="rs-card"><header><h2 id="wgrs-dailytitle">{{ text_daily }}</h2><div class="rs-legend" id="wgrs-legend"></div></header><div id="wgrs-daily"></div></section>
+          <section class="rs-card"><header><h2>{{ ready_best }}</h2><button type="button" class="btn2 bare" id="wgrs-allbest">{{ text_full }}</button></header><div id="wgrs-top"></div></section>
+        </div>
+        <div class="rs-three" id="wgrs-three">
+          <section class="rs-card"><header><h2>{{ text_last }}</h2></header><div id="wgrs-last"></div></section>
+          <section class="rs-card"><header><h2>{{ text_times }}</h2></header><div id="wgrs-times"></div></section>
+          <section class="rs-card"><header><h2>{{ text_attention }}</h2></header><div id="wgrs-attention"></div></section>
+        </div>
+      </div>
+
+      <div data-page="profit" hidden>
+        <dl class="rs-tiles rp-figures" id="wgrs-ptiles"></dl>
+        <ul class="rs-card rp-truth" id="wgrs-truth" hidden></ul>
+        <section class="rs-card rs-gap"><header><h2 id="wgrs-stepstitle">{{ text_steps_title }}</h2></header><div><div id="wgrs-steps"></div><p class="quiet rp-note" id="wgrs-stepsnote"></p></div></section>
+        <div class="rp-lists" id="wgrs-weak">
+          <section class="rs-card"><header><h2>{{ text_loss }}</h2></header><div id="wgrs-loss"></div></section>
+          <section class="rs-card"><header><h2>{{ text_little }}</h2><span id="wgrs-littlehelp"></span></header><div id="wgrs-little"></div></section>
+        </div>
+        <section class="rs-card rs-gap"><header class="rp-byhead"><div class="rs-filter" data-menu><label for="wgrs-by2">{{ entry_profit_by }}</label><select id="wgrs-by2"></select></div><span class="rs-right"><span class="quiet" id="wgrs-bynote"></span><button type="button" class="btn2 bare" id="wgrs-byopen">{{ button_open_report }}</button></span></header><div id="wgrs-byout" style="padding:0"></div></section>
+      </div>
+
+      <div data-page="costs" hidden>
+        <div class="rp-answer"><div id="wgrs-costknown"></div><div class="rs-acts"><button type="button" class="btn2" id="wgrs-undo" hidden><i class="fa fa-undo" aria-hidden="true"></i><span>{{ button_undo }}</span></button><button type="button" class="btn2 main" id="wgrs-paste"><i class="fa fa-clipboard" aria-hidden="true"></i>{{ button_paste }}</button></div></div>
+        <div class="rs-say rp-others" id="wgrs-others" hidden></div>
+        <section class="rs-card">
+          <div class="rp-tools">
+            <div class="rs-seg" id="wgrs-costonly" role="group" aria-label="{{ entry_costfind }}"></div>
+            <div class="rs-filter rs-find"><label for="wgrs-costfind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgrs-costfind" type="search" maxlength="60" aria-label="{{ entry_costfind }}" placeholder="{{ entry_costfind }}"></div>
+            <details class="rs-filter"><summary><span>{{ text_columns }}</span><b id="wgrs-costcolword"></b></summary><div class="rs-pop" id="wgrs-costcols"></div></details>
+          </div>
+          <div class="rp-tools rp-since"><div class="rs-filter" data-menu><label for="wgrs-since">{{ entry_since }}</label><select id="wgrs-since"></select></div><input type="date" id="wgrs-sinceday" class="rp-date" aria-label="{{ entry_from }}" hidden><span id="wgrs-sincehelp"></span></div>
+          <p class="quiet rp-span" id="wgrs-costspan"></p>
+          <div id="wgrs-costout"></div>
+          <div class="rp-pager" id="wgrs-costpager"></div>
+        </section>
+      </div>
+
+      <div data-page="stock" hidden>
+        <div class="rp-answer"><div id="wgrs-stockanswer"></div><div class="rp-pace"><span class="quiet">{{ text_pace }}</span><div class="rs-seg" id="wgrs-pace" role="group" aria-label="{{ text_pace }}"></div></div></div>
+        <section class="rs-card"><div class="rp-tools"><div class="rs-seg" id="wgrs-stockonly" role="group" aria-label="{{ tab_stock }}"></div><span id="wgrs-stocknote"></span></div><div id="wgrs-stockout"></div></section>
+      </div>
+
+      <div data-page="product" hidden><div id="wgrs-product"></div></div>
+      <div data-page="customer" hidden><div id="wgrs-customer"></div></div>
+
+      <div data-page="reports" hidden>
+        <section class="rs-card"><header id="wgrs-savedhead"><h2>{{ text_saved }}</h2></header><div id="wgrs-saved" style="padding:10px 0 6px"></div></section>
+        <div class="rs-section"><h2>{{ text_ready }}</h2></div>
+        <div class="rs-cards" id="wgrs-ready" data-ready="99"></div>
+      </div>
+
+      <div data-page="builder" hidden>
+        <div class="rs-title">
+          <input id="wgrs-name" maxlength="100" aria-label="{{ entry_name }}" placeholder="{{ entry_name }}">
+          <div class="rs-acts">
+            <button type="button" class="btn2" id="wgrs-csv"><i class="fa fa-file-text-o" aria-hidden="true"></i>{{ button_csv }}</button>
+            <button type="button" class="btn2" id="wgrs-xlsx"><i class="fa fa-file-excel-o" aria-hidden="true"></i>{{ button_excel }}</button>
+            <button type="button" class="btn2 main" id="wgrs-keep"><i class="fa fa-bookmark-o" aria-hidden="true"></i>{{ button_save }}</button>
+          </div>
+        </div>
+        <section class="rs-card rs-filters" aria-label="{{ text_report }}">
+          <div class="rs-filter" data-menu><label for="wgrs-source">{{ entry_source }}</label><select id="wgrs-source"></select></div>
+          <div class="rs-filter" data-menu id="wgrs-bybox"><label for="wgrs-by">{{ entry_by }}</label><select id="wgrs-by"></select></div>
+          <div class="rs-filter" data-menu><label for="wgrs-period">{{ entry_period }}</label><select id="wgrs-period"></select></div>
+          <div class="rs-filter" data-days hidden><label for="wgrs-from">{{ entry_from }}</label><input type="date" id="wgrs-from"></div>
+          <div class="rs-filter" data-days hidden><label for="wgrs-to">{{ entry_to }}</label><input type="date" id="wgrs-to"></div>
+          <div class="rs-filter" data-menu id="wgrs-withbox"><label for="wgrs-with">{{ text_compare }}</label><select id="wgrs-with"></select></div>
+          <details class="rs-filter"><summary><span>{{ entry_status }}</span><b id="wgrs-statusword"></b></summary><div class="rs-pop"><small class="quiet">{{ help_status }}</small><div id="wgrs-statuses"></div></div></details>
+          <details class="rs-filter"><summary><span>{{ text_columns }}</span><b id="wgrs-colword"></b></summary><div class="rs-pop"><small class="quiet">{{ help_columns }}</small><ul class="rs-cols" id="wgrs-cols"></ul></div></details>
+          <details class="rs-filter"><summary><span>{{ entry_conditions }}</span><b id="wgrs-condword"></b></summary><div class="rs-pop"><div id="wgrs-conditions"></div><button type="button" class="btn2" id="wgrs-condition"><i class="fa fa-plus" aria-hidden="true"></i>{{ button_condition }}</button></div></details>
+          <div class="rs-filter rs-find"><label for="wgrs-find"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgrs-find" maxlength="100" aria-label="{{ entry_find }}" placeholder="{{ entry_find }}"></div>
+          <div class="rp-chips" id="wgrs-pick" hidden></div>
+        </section>
+        <dl class="rs-strip" id="wgrs-strip"></dl>
+        <section class="rs-card" id="wgrs-chartbox" hidden><header><h2 id="wgrs-charttitle"></h2></header><div id="wgrs-chart"></div></section>
+        <section class="rs-card"><header style="padding-bottom:12px"><h2 id="wgrs-title"></h2><span class="rs-right rp-right"><span class="rs-seg" id="wgrs-turnbox" hidden><span id="wgrs-turn" role="group" aria-label="{{ column_change }}"></span></span><span class="quiet" id="wgrs-count" aria-live="polite"></span><button type="button" class="btn2 bare" id="wgrs-charttoggle" hidden></button></span></header><div id="wgrs-out" style="padding:0"></div></section>
+      </div>
+
+      <div data-page="emails" hidden>
+        <div class="rp-answer" id="wgrs-mailhead"><div id="wgrs-cronline"></div><div class="rs-acts" id="wgrs-mailact"><button type="button" class="btn2 main" id="wgrs-newdigest"><i class="fa fa-plus" aria-hidden="true"></i>{{ button_digest }}</button></div></div>
+        <section class="rs-card"><header id="wgrs-digesthead"><h2>{{ text_digests }}</h2></header><div id="wgrs-digests" style="padding:10px 0 6px"></div></section>
+        <section class="rs-card" id="wgrs-calbox"><header><h2>{{ text_calendar }}</h2><span class="rs-right"><span class="quiet" id="wgrs-caltitle" aria-live="polite"></span><button type="button" class="btn2 bare" id="wgrs-calback" aria-label="{{ button_earlier }}"><i class="fa fa-angle-left" aria-hidden="true"></i></button><button type="button" class="btn2 bare" id="wgrs-calnext" aria-label="{{ button_later }}"><i class="fa fa-angle-right" aria-hidden="true"></i></button></span></header><div id="wgrs-calendar"></div></section>
+      </div>
+
+      <div data-page="settings" hidden>
+        <div class="rs-key">
+          <div>
+            <section class="rs-card" data-setting><h2>{{ text_counts_title }}</h2><div id="wgrs-counts" class="rp-counts"></div></section>
+            <section class="rs-card rs-gap" data-setting id="wgrs-feesbox"><h2>{{ text_fees_title }}</h2><div id="wgrs-fees"></div></section>
+          </div>
+          <div>
+            <section class="rs-card" data-setting><h2>{{ text_ship_title }}</h2><div id="wgrs-shipmode" role="radiogroup" aria-label="{{ text_ship_title }}"></div><div id="wgrs-shipfees"></div></section>
+          </div>
+        </div>
+        <details class="rs-count rp-fold" id="wgrs-moreset"><summary>{{ js_more_set }}</summary><div class="rp-folded">
+          <section data-setting id="wgrs-linesbox" hidden><h2>{{ text_lines_title }}</h2><p class="quiet">{{ text_lines_help }}</p><div id="wgrs-lines"></div></section>
+          <section id="wgrs-cronbox"><h2>{{ text_cron_title }}</h2><p class="quiet">{{ text_cron_help }}</p><code id="wgrs-cron"></code></section>
+          <section data-setting><h2>{{ text_kept }}</h2><p class="quiet" id="wgrs-kept"></p></section>
+          <section data-setting id="wgrs-wipebox"><h2>{{ text_wipe }}</h2><p class="quiet">{{ text_wipe_help }}</p><button type="button" class="btn2 danger" id="wgrs-wipe">{{ text_wipe }}</button></section>
+        </div></details>
+      </div>
+      <p class="quiet rs-foot">{{ heading_title }}{{ ' ' }}{{ version }}. {{ foot }}</p>
+      <p class="quiet rs-check" id="wgrs-check" hidden data-wg-check data-on="{{ wg_check_on|e('html_attr') }}" data-off="{{ wg_check_off|e('html_attr') }}"><span data-state></span><button type="button" class="btn2 bare" data-switch data-label-off="{{ wg_check_switch_off|e('html_attr') }}" data-label-on="{{ wg_check_switch_on|e('html_attr') }}"></button></p>
+    </div>
+
+    <dialog id="wgrs-dialog" aria-labelledby="wgrs-dialogtitle"><form method="dialog" novalidate>
+      <h2 id="wgrs-dialogtitle">{{ text_save }}</h2>
+      <div class="field"><label for="wgrs-name2">{{ entry_name }}</label><input id="wgrs-name2" maxlength="100"></div>
+      <div class="field"><label for="wgrs-schedule">{{ entry_schedule }}</label><select id="wgrs-schedule"><option value="">{{ option_never }}</option><option value="daily">{{ option_daily }}</option><option value="weekly">{{ option_weekly }}</option><option value="monthly">{{ option_monthly }}</option></select></div>
+      <div class="field"><label for="wgrs-email">{{ entry_email }}</label><input id="wgrs-email" type="email" maxlength="96"></div>
+      <div class="field"><label for="wgrs-format">{{ entry_format }}</label><select id="wgrs-format"><option value="xlsx">{{ button_excel }}</option><option value="csv">{{ button_csv }}</option></select></div>
+      <p class="err" id="wgrs-saveerror" role="alert" hidden></p>
+      <div class="rs-acts"><button type="button" class="btn2" id="wgrs-cancel">{{ button_cancel }}</button><button type="submit" class="btn2 main" id="wgrs-save">{{ button_save }}</button></div>
+    </form></dialog>
+  </div>
+</div>
+<script type="application/json" id="wgrs-setup">{{ setup }}</script>
+<script src="view/javascript/webguard_report_studio_version.js?v={{ version }}" defer></script>
+{{ footer }}

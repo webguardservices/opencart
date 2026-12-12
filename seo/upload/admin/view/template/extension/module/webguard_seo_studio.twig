@@ -1,0 +1,136 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="rs" id="wgse">
+    <div class="rs-top"><div class="rs-in rs-top-row">
+      <div class="rs-name"><span class="rs-brand"><i class="fa fa-search" aria-hidden="true"></i></span><h1>{{ text_name }}</h1></div>
+      <nav class="rs-tabs" aria-label="{{ text_name }}">
+        <a href="#findings" data-tab="findings" aria-current="page">{{ tab_findings }}</a>
+        <a href="#texts" data-tab="texts">{{ tab_texts }}</a>
+        <a href="#addresses" data-tab="addresses">{{ tab_addresses }}</a>
+        <a href="#pages" data-tab="pages">{{ tab_pages }}</a>
+        <a href="#feeds" data-tab="feeds">{{ tab_feeds }}</a>
+        <a href="#settings" data-tab="settings">{{ tab_settings }}</a>
+      </nav>
+      <span class="wg-help" data-help></span>
+    </div></div>
+    <div class="rs-in">
+      <div class="rs-update" id="wgse-update" role="status" hidden data-wg-update data-installed="{{ version|e('html_attr') }}" data-feed="https://webguardservices.com/extensions/seo/latest.json" data-key="webguard_seo_studio">
+        <span><b>{{ wg_update_name|e }}{{ ' ' }}<span data-latest></span>{{ ' ' }}{{ wg_update_available|e }}</b>{{ ' ' }}{{ wg_update_installed|format(version)|e }}</span>
+        <a class="btn2" href="https://www.opencart.com/index.php?route=marketplace/extension/info&amp;extension_id=51172" target="_blank" rel="noopener noreferrer">{{ wg_update_get|e }}</a>
+      </div>
+      <div class="wg-head" id="wgse-head" hidden><p class="wg-answer" id="wgse-answer"></p><div class="wg-when"><span id="wgse-when"></span><button type="button" class="wg-sign" id="wgse-counted" aria-haspopup="dialog" aria-label="{{ text_counted }}" title="{{ text_counted }}"><i class="fa fa-info-circle" aria-hidden="true"></i></button><button type="button" class="btn2 main" id="wgse-look"><i class="fa fa-refresh" aria-hidden="true"></i><span>{{ button_look }}</span></button></div></div>
+      <div id="wgse-message" role="status" aria-live="polite"></div>
+      <div class="se-run rs-card" id="wgse-run" hidden><div class="se-run-text"><span id="wgse-runtext"></span><button type="button" class="btn2 bare" id="wgse-stop">{{ button_stop }}</button></div><div class="se-progress" id="wgse-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="{{ js_reading }}"><i></i></div></div>
+
+      <div data-page="findings">
+        <div id="wgse-all">
+          <div id="wgse-notice"></div>
+          <dl class="rs-tiles" id="wgse-tiles"></dl>
+          <div class="se-bar"><div class="rs-seg se-areas" id="wgse-areas" role="group" aria-label="{{ tab_findings }}"></div><div class="rs-filter rs-find se-find"><label for="wgse-ffind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgse-ffind" maxlength="100" aria-label="{{ js_search_find }}" placeholder="{{ js_search }}"></div><a class="btn2 bare" id="wgse-csv"><i class="fa fa-download" aria-hidden="true"></i><span>{{ js_file }}</span></a></div>
+          <div id="wgse-groups"></div>
+        </div>
+        <section class="rs-card" id="wgse-list" hidden>
+          <header><div class="se-head"><a class="btn2 bare" id="wgse-lback" href="#findings"><i class="fa fa-arrow-left" aria-hidden="true"></i><span>{{ js_back }}</span></a><h2 id="wgse-lname" tabindex="-1"></h2><div class="quiet se-why" id="wgse-lwhy"></div><p class="quiet" id="wgse-lread"></p></div><div class="rs-acts" id="wgse-lacts"></div></header>
+          <div class="se-tools"><div class="rs-seg" id="wgse-lwhat" role="group"></div><label class="tick" id="wgse-loffbox" hidden><input type="checkbox" id="wgse-loff"><span id="wgse-lofftext"></span></label><div class="rs-filter rs-find"><label for="wgse-lfind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgse-lfind" maxlength="100" aria-label="{{ js_search }}" placeholder="{{ js_search }}"></div></div>
+          <div id="wgse-lrows"></div>
+        </section>
+      </div>
+
+      <div data-page="texts" hidden>
+        <div class="se-sheetbox">
+          <div class="se-left">
+            <section class="rs-card">
+              <div class="rs-filters se-flat">
+                <div class="rs-filter" data-menu><label for="wgse-stype">{{ entry_types }}</label><select id="wgse-stype"></select></div>
+                <div class="rs-filter" data-menu id="wgse-slangbox"><label for="wgse-slang">{{ entry_lang }}</label><select id="wgse-slang"></select></div>
+                <div class="rs-filter" data-menu id="wgse-sstorebox"><label for="wgse-sstore">{{ entry_store }}</label><select id="wgse-sstore"></select></div>
+                <div class="rs-filter" data-menu><label for="wgse-sstate">{{ entry_state }}</label><select id="wgse-sstate"></select></div>
+                <details class="rs-filter" id="wgse-scolumns"><summary>{{ js_columns }}<span id="wgse-scolhidden"></span></summary><div class="rs-pop" id="wgse-scollist"></div></details>
+                <div class="rs-filter rs-find"><label for="wgse-sfind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgse-sfind" maxlength="100" aria-label="{{ js_search }}" placeholder="{{ js_search }}"></div>
+              </div>
+              <div class="se-sheethead"><div class="se-chips" id="wgse-schips"></div><p class="quiet" id="wgse-scount"></p><div class="rs-acts" id="wgse-sacts"></div></div>
+              <div class="se-scroll" id="wgse-sheet" aria-describedby="wgse-shelp"></div>
+              <div class="se-sheetfoot"><p class="quiet" id="wgse-shelp">{{ text_sheet_help }}</p><div class="rs-acts" id="wgse-spages"></div></div>
+            </section>
+          </div>
+          <aside class="se-side" id="wgse-side" aria-label="{{ text_preview }}">
+            <section class="rs-card"><header><h2>{{ text_preview }}</h2><details class="wg-could"><summary><span class="rs-state">{{ text_could }}</span></summary><p class="quiet">{{ text_preview_help }}</p></details></header><div id="wgse-previews"></div></section>
+          </aside>
+        </div>
+        <div class="se-savebar" id="wgse-savebar" hidden><span id="wgse-savetext" aria-live="polite"></span><div class="rs-acts"><button type="button" class="btn2 bare" id="wgse-discard">{{ js_discard }}</button><button type="button" class="btn2 lime" id="wgse-review">{{ js_review }}</button></div></div>
+        <section class="rs-card se-below"><header><h2>{{ text_changes }}</h2></header><div id="wgse-changes" class="se-rows"></div></section>
+      </div>
+
+      <div data-page="addresses" hidden>
+        <div id="wgse-anotice"></div>
+        <section class="rs-card">
+          <div class="se-tools se-atools"><div class="rs-seg se-areas" id="wgse-awhat" role="group" aria-label="{{ tab_addresses }}"></div></div>
+          <div class="se-tools se-second"><div class="rs-filter" data-menu id="wgse-astorebox"><label for="wgse-astore">{{ entry_store }}</label><select id="wgse-astore"></select></div><p class="quiet" id="wgse-acount"></p><div class="rs-acts" id="wgse-aacts"></div><div class="rs-filter rs-find"><label for="wgse-afind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wgse-afind" maxlength="100" aria-label="{{ js_search }}" placeholder="{{ js_search }}"></div></div>
+          <div id="wgse-arows"></div>
+        </section>
+      </div>
+
+      <div data-page="pages" hidden>
+        <div class="rs-seg se-areas se-subs" id="wgse-pages-sub" role="group" aria-label="{{ tab_pages }}"></div>
+        <div id="wgse-sub-written"><div id="wgse-pnotice"></div>
+          <section class="rs-card"><header><h2>{{ text_switches }}</h2><span class="quiet" id="wgse-opened"></span></header><div id="wgse-switches" class="se-rows"></div></section><p class="quiet se-gap">{{ js_x_note }}</p></div>
+        <div id="wgse-sub-opened" hidden>
+          <section class="rs-card"><header><div><h2>{{ text_visits }}</h2><p class="quiet">{{ text_visits_help }}</p></div><div class="rs-acts se-open"><span class="quiet" id="wgse-openedat"></span><div class="rs-filter" data-menu><label for="wgse-each">{{ entry_each }}</label><select id="wgse-each"><option value="5">5</option><option value="20" selected>20</option><option value="50">50</option><option value="200">200</option></select></div><button type="button" class="btn2 main" id="wgse-open"><i class="fa fa-play" aria-hidden="true"></i><span>{{ js_p_open }}</span></button></div></header>
+            <div class="se-queue" id="wgse-queue" hidden><div class="se-run-text"><span id="wgse-queuetext"></span><button type="button" class="btn2 bare" id="wgse-queuestop">{{ button_stop }}</button></div><div class="se-progress" id="wgse-queuebar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="{{ js_p_open }}"><i></i></div></div>
+            <div id="wgse-visits"></div></section>
+          <section class="rs-card se-below"><header><div><h2>{{ text_trackers }}</h2><p class="quiet">{{ text_trackers_help }}</p></div></header><div id="wgse-trackers" class="se-rows"></div></section>
+        </div>
+        <div id="wgse-sub-sitemap" hidden><div class="rs-two se-first">
+          <div><section class="rs-card"><header><h2>{{ text_map }}</h2></header><div id="wgse-map"></div></section>
+          <section class="rs-card se-below"><header><h2>{{ text_robots }}</h2></header><div id="wgse-mrobots"></div></section></div>
+          <div><section class="rs-card"><header><h2>{{ text_map_parts }}</h2><div class="rs-acts" id="wgse-mparthead"></div></header><div id="wgse-mparts" class="se-rows"></div></section>
+          <section class="rs-card se-below"><header><h2>{{ text_map_not }}</h2></header><div><ul class="se-plain">{% for line in text_map_not_list|split('|') %}<li>{{ line }}</li>{% endfor %}</ul></div></section></div>
+        </div></div>
+      </div>
+
+      <div data-page="feeds" hidden>
+        <div class="rs-seg se-areas se-subs" id="wgse-feeds-sub" role="group" aria-label="{{ tab_feeds }}"></div>
+        <div id="wgse-sub-products"><section class="rs-card"><header><h2>{{ text_feed_help }}</h2></header><div id="wgse-feed" class="se-rows"></div></section><div id="wgse-ffolds"></div></div>
+        <div id="wgse-sub-ai" hidden><div class="rs-two se-first"><section class="rs-card"><header><h2>{{ text_ai_robots }}</h2></header><div id="wgse-aibots" class="se-rows"></div></section><section class="rs-card"><header><h2>{{ text_ai_facts }}</h2></header><div id="wgse-aifacts" class="se-rows"></div></section></div></div>
+      </div>
+
+      <div data-page="settings" hidden><div class="rs-key">
+        <div><section class="rs-card"><h2>{{ text_reading }}</h2><p class="quiet">{{ text_reading_help }}</p><button type="button" class="btn2" id="wgse-reading"></button></section>
+        </div>
+        <div></div></div>
+        <details class="rs-card wg-more" id="wgse-moreset"><summary><i class="fa fa-sliders" aria-hidden="true"></i><span>{{ text_more }}</span></summary><div class="wg-moregrid">
+        <section><h2>{{ text_support }}</h2><p class="quiet">{{ text_support_help }}</p><button type="button" class="btn2" id="wgse-support"><i class="fa fa-copy" aria-hidden="true"></i><span>{{ button_support }}</span></button><div class="field" hidden><textarea id="wgse-supporttext" rows="9" readonly aria-label="{{ text_support }}"></textarea></div></section>
+        {% if older %}<section><h2>{{ text_moved }}</h2><p class="quiet">{{ text_moved_help }}</p></section>{% endif %}
+        <section><h2>{{ text_kept }}</h2><ul class="se-plain"><li>{{ text_kept_stay }}</li><li>{{ text_kept_go }}</li><li>{{ text_kept_back }}</li></ul><p class="quiet se-gap" id="wgse-kept"></p></section>
+        <section id="wgse-wipebox"><h2>{{ text_wipe }}</h2><p class="quiet">{{ text_wipe_help }}</p><button type="button" class="btn2 danger" id="wgse-wipe">{{ text_wipe }}</button></section>
+        </div></details></div>
+
+      <dialog id="wgse-how" class="wg-how" aria-labelledby="wgse-howname"><h2 id="wgse-howname" tabindex="-1">{{ text_counted }}</h2><ul id="wgse-howlist"></ul><div class="rs-acts"><button type="button" class="btn2" id="wgse-howclose">{{ js_close }}</button></div></dialog>
+
+      <dialog id="wgse-ignore" aria-labelledby="wgse-iname"><form method="dialog" novalidate><h2 id="wgse-iname"></h2><div class="field"><label for="wgse-ireason">{{ entry_reason }}</label><input id="wgse-ireason" maxlength="200"></div><div class="field"><label for="wgse-iuntil">{{ entry_until }}</label><select id="wgse-iuntil"></select></div><p class="err" id="wgse-ierror" role="alert" hidden></p><div class="rs-acts"><button type="button" class="btn2" id="wgse-icancel">{{ button_cancel }}</button><button type="submit" class="btn2 main">{{ js_ignore }}</button></div></form></dialog>
+
+      <dialog id="wgse-rdialog" class="se-wide" aria-labelledby="wgse-rname"><form method="dialog" novalidate><h2 id="wgse-rname">{{ js_review_title }}</h2><label class="tick" id="wgse-rredirbox" hidden><input type="checkbox" id="wgse-rredir" checked><span>{{ js_review_redirect }}</span></label><div class="se-props" id="wgse-rrows"></div><p class="err" id="wgse-rerror" role="alert" hidden></p><div class="rs-acts"><button type="button" class="btn2" id="wgse-rcancel">{{ button_cancel }}</button><button type="submit" class="btn2 main" id="wgse-rsave"></button></div></form></dialog>
+
+      <dialog id="wgse-pdialog" class="se-wide" aria-labelledby="wgse-pname"><form method="dialog" novalidate><h2 id="wgse-pname"></h2>
+        <div id="wgse-pfields"><div class="field"><label for="wgse-ppattern">{{ entry_pattern }}</label><input id="wgse-ppattern" maxlength="300" autocomplete="off"><small class="quiet" id="wgse-phelp">{{ help_pattern }}</small></div><div class="se-chips" id="wgse-ptokens"></div><label class="tick"><input type="checkbox" id="wgse-pagain"><span>{{ entry_again }}</span></label></div>
+        <div class="field" id="wgse-pletters"><label for="wgse-pkeep">{{ entry_letters }}</label><select id="wgse-pkeep"><option value="">{{ js_letters_latin }}</option><option value="1">{{ js_letters_keep }}</option></select></div>
+        <p class="quiet se-gap" id="wgse-pcount" aria-live="polite"></p><div class="se-props" id="wgse-prows"></div>
+        <div class="se-run" id="wgse-prun" hidden><div class="se-run-text"><span id="wgse-pruntext"></span><button type="button" class="btn2 bare" id="wgse-pstop">{{ button_stop }}</button></div><div class="se-progress" id="wgse-pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="{{ button_save }}"><i></i></div></div>
+        <p class="err" id="wgse-perror" role="alert" hidden></p><div class="rs-acts"><button type="button" class="btn2" id="wgse-pcancel">{{ button_close }}</button><button type="button" class="btn2" id="wgse-pall"></button><button type="submit" class="btn2 main" id="wgse-psome"></button></div></form></dialog>
+
+      <dialog id="wgse-adialog" aria-labelledby="wgse-aname"><form method="dialog" novalidate><h2 id="wgse-aname"></h2><p class="quiet" id="wgse-anow"></p><div class="field"><label for="wgse-anew">{{ entry_new }}</label><input id="wgse-anew" maxlength="120" autocomplete="off" spellcheck="false"><small class="quiet">{{ help_new }}</small><p class="err" id="wgse-aerror" role="alert" hidden></p></div><label class="tick" id="wgse-aredirbox"><input type="checkbox" id="wgse-aredir" checked><span>{{ entry_redirect }}</span></label><div class="rs-acts"><button type="button" class="btn2" id="wgse-acancel">{{ button_cancel }}</button><button type="submit" class="btn2 main" id="wgse-asave">{{ button_save }}</button></div></form></dialog>
+
+      <dialog id="wgse-odialog" aria-labelledby="wgse-oname"><form method="dialog" novalidate><h2 id="wgse-oname"></h2><div class="field"><label for="wgse-opath">{{ entry_old }}</label><input id="wgse-opath" maxlength="300" autocomplete="off" spellcheck="false"><small class="quiet">{{ help_old }}</small><p class="err" id="wgse-oerror" role="alert" hidden></p></div><div class="rs-acts"><button type="button" class="btn2" id="wgse-ocancel">{{ button_cancel }}</button><button type="submit" class="btn2 main" id="wgse-osave">{{ js_a_add }}</button></div></form></dialog>
+
+      <dialog id="wgse-bdialog" class="se-wide" aria-labelledby="wgse-bname"><form method="dialog" novalidate><h2 id="wgse-bname"></h2><div class="se-props" id="wgse-brows"></div><p class="err" id="wgse-berror" role="alert" hidden></p><div class="rs-acts"><button type="button" class="btn2" id="wgse-bcancel">{{ button_cancel }}</button><button type="submit" class="btn2 main" id="wgse-bsave">{{ button_save }}</button></div></form></dialog>
+
+      <dialog id="wgse-gdialog" class="se-wide" aria-labelledby="wgse-gname"><form method="dialog" novalidate><h2 id="wgse-gname"></h2><p class="quiet" id="wgse-gwhat"></p><div class="field se-gap" id="wgse-gpagebox"><label for="wgse-gpage">{{ js_g_on_page }}</label><select id="wgse-gpage"></select></div><pre class="se-code" id="wgse-gcode" tabindex="0"></pre><p class="err" id="wgse-gerror" role="alert" hidden></p><div class="rs-acts"><button type="submit" class="btn2" id="wgse-gclose">{{ button_close }}</button><button type="button" class="btn2 main" id="wgse-gon">{{ js_g_on }}</button></div></form></dialog>
+
+      <p class="quiet rs-foot">{{ heading_title }}{{ ' ' }}{{ version }}</p>
+      <p class="quiet rs-check" id="wgse-check" hidden data-wg-check data-on="{{ wg_check_on|e('html_attr') }}" data-off="{{ wg_check_off|e('html_attr') }}"><span data-state></span><button type="button" class="btn2 bare" data-switch data-label-off="{{ wg_check_switch_off|e('html_attr') }}" data-label-on="{{ wg_check_switch_on|e('html_attr') }}"></button></p>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="wgse-setup">{{ setup }}</script>
+<script src="view/javascript/webguard_seo_studio_version.js?v={{ version }}" defer></script>
+{{ footer }}

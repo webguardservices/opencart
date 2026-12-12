@@ -1,0 +1,128 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="rs" id="wgws">
+    <div class="rs-top"><div class="rs-in rs-top-row">
+      <div class="rs-name"><span class="rs-brand"><i class="fa fa-eye" aria-hidden="true"></i></span><h1>{{ text_name }}</h1></div>
+      <nav class="rs-tabs" aria-label="{{ text_name }}">
+        <a href="#now" data-tab="now" aria-current="page">{{ tab_now }}</a>
+        <a href="#visitors" data-tab="visitors">{{ tab_visitors }}</a>
+        <a href="#errors" data-tab="errors">{{ tab_errors }}</a>
+        <a href="#security" data-tab="security">{{ tab_security }}</a>
+        <a href="#settings" data-tab="settings">{{ tab_settings }}</a>
+      </nav>
+      <div class="ws-helpplace" data-help></div>
+    </div></div>
+    <div class="rs-in">
+      <div class="rs-update" id="wgws-update" role="status" hidden data-wg-update data-installed="{{ version|e('html_attr') }}" data-feed="https://webguardservices.com/extensions/monitor/latest.json" data-key="webguard_watch_studio">
+        <span><b>{{ wg_update_name|e }}{{ ' ' }}<span data-latest></span>{{ ' ' }}{{ wg_update_available|e }}</b>{{ ' ' }}{{ wg_update_installed|format(version)|e }}</span>
+        <a class="btn2" href="https://www.opencart.com/index.php?route=marketplace/extension/info&amp;extension_id=51173" target="_blank" rel="noopener noreferrer">{{ wg_update_get|e }}</a>
+      </div>
+      <div id="wgws-message" role="status" aria-live="polite"></div>
+      <div class="rs-bar" id="wgws-bar"><span class="quiet rs-asof" id="wgws-asof"></span><div class="rs-seg" id="wgws-span" role="group" aria-label="{{ text_time }}"></div></div>
+
+      <div data-page="now">
+        <section class="rs-card ws-hero" id="wgws-hero" aria-live="polite"></section>
+        <div class="rs-tiles ws-tiles" id="wgws-tiles"></div>
+        <section class="rs-card rs-gap"><header><h2>{{ text_line }}</h2><span class="quiet" id="wgws-linenote"></span></header><div><div id="wgws-line"></div><div id="wgws-happened"></div></div></section>
+        <div id="wgws-others"></div>
+        <details class="rs-count" id="wgws-count-now"><summary>{{ text_counted }}</summary><ul id="wgws-basis"></ul><ul><li>{{ text_now_outside }}</li><li>{{ text_now_levels }}</li><li>{{ text_now_requests }}</li><li>{{ text_now_lost }}</li><li>{{ text_now_errors }}</li><li>{{ text_now_rules }}</li><li>{{ text_now_twice }}</li></ul></details>
+      </div>
+
+      <div data-page="visitors" hidden>
+        <section class="rs-card ws-hero" id="wgws-whohero" aria-live="polite"></section>
+        <div class="rs-tiles ws-tiles" id="wgws-who"></div>
+        <div class="rs-two"><section class="rs-card"><header><h2 id="wgws-charttitle"></h2></header><div id="wgws-chart"></div></section><section class="rs-card"><header><h2>{{ text_areas }}</h2></header><div id="wgws-areas"></div></section></div>
+        <section class="rs-card rs-gap"><header><h2>{{ text_bots }}</h2><div class="rs-seg" id="wgws-botkinds" role="group" aria-label="{{ text_bots }}"></div></header><div id="wgws-bots" class="ws-flush"></div></section>
+        <section class="rs-card rs-gap" id="wgws-robotcard"><details class="ws-fold" id="wgws-robotfold"><summary>{{ text_robots }}</summary><div class="ws-robots"><div><h3>{{ text_advice }}</h3><div id="wgws-advice"></div></div><div><h3 id="wgws-previewname">{{ text_preview }}</h3><pre id="wgws-robots" tabindex="0" aria-labelledby="wgws-previewname"></pre><p class="quiet" id="wgws-robotnote"></p><div class="rs-acts" id="wgws-robotacts"></div><details id="wgws-robotfile" hidden><summary></summary><pre></pre></details></div></div></details></section>
+        <section class="rs-card rs-gap" id="wgws-pagecard"><header><h2>{{ text_pages }}</h2></header><div id="wgws-pages" class="ws-flush"></div></section>
+        <details class="rs-count" id="wgws-count-visitors"><summary>{{ text_counted }}</summary><ul><li class="ws-says">{{ text_bots_help }}</li><li id="wgws-sincenote" hidden></li><li>{{ text_vis_views }}</li><li>{{ text_vis_time }}</li><li>{{ text_vis_robots }}</li></ul></details>
+      </div>
+
+      <div data-page="errors" hidden>
+        <div class="ws-barrow"><div class="rs-seg" id="wgws-view" role="group" aria-label="{{ tab_errors }}"></div><div class="rs-filter" id="wgws-wherebox" data-menu><label for="wgws-where">{{ entry_where }}</label><select id="wgws-where"></select></div></div>
+        <div id="wgws-verrors">
+          <div id="wgws-reading"></div>
+          <div class="rs-tiles ws-tiles" id="wgws-etiles"></div>
+          <section class="rs-card rs-gap"><header><h2>{{ text_groups }}</h2><div class="rs-acts"><div class="rs-seg" id="wgws-levels" role="group" aria-label="{{ text_kinds }}"></div><span id="wgws-eacts"></span></div></header><div id="wgws-groups" class="ws-flush"></div></section>
+          <div class="rs-two" id="wgws-echarts"><section class="rs-card"><header><h2>{{ text_days }}</h2></header><div id="wgws-edays"></div></section><section class="rs-card"><header><h2>{{ text_kinds }}</h2></header><div id="wgws-ekinds"></div></section></div>
+          <section class="rs-card rs-gap" id="wgws-filecards"><details class="ws-fold" id="wgws-filefold"><summary>{{ text_files }}</summary><div class="ws-cols"><div id="wgws-files" class="ws-flush"></div><div><h3>{{ text_packed }}</h3><div id="wgws-packed" class="ws-flush"></div></div></div></details></section>
+          <details class="rs-count" id="wgws-hiddennote"><summary>{{ text_counted }}</summary><ul><li>{{ text_err_words }}</li><li>{{ text_err_levels }}</li><li>{{ text_err_kinds }}</li><li>{{ text_hidden }}</li></ul></details>
+        </div>
+        <div id="wgws-vlost" hidden>
+          <section class="rs-card"><header><div><h2>{{ text_lost }}</h2><span class="quiet" id="wgws-lostsum"></span></div><div class="rs-seg" id="wgws-often" role="group" aria-label="{{ text_lost }}"></div></header><div id="wgws-lost" class="ws-flush"></div></section>
+          <section class="rs-card rs-gap"><header><div><h2>{{ text_redirects }}</h2><span class="quiet" id="wgws-redirectsum"></span></div></header><div id="wgws-redirects" class="ws-flush"></div></section>
+          <details class="rs-count"><summary>{{ text_counted }}</summary><ul><li>{{ text_lost_note }}</li><li>{{ text_lost_who }}</li></ul></details>
+        </div>
+      </div>
+
+      <div data-page="security" hidden>
+        <div id="wgws-guardnote"></div>
+        <div class="rs-two ws-first"><section class="rs-card"><header><h2>{{ text_look }}</h2><span id="wgws-allseen"></span></header><div id="wgws-look" class="ws-flush"></div></section><section class="rs-card"><header><h2>{{ text_setup }}</h2></header><div id="wgws-setuplist" class="ws-flush"></div></section></div>
+        <section class="rs-card rs-gap"><header><h2>{{ text_people }}</h2></header><div id="wgws-people" class="ws-flush"></div></section>
+        <section class="rs-card rs-gap" id="wgws-signcard"><header><h2>{{ text_everything }}</h2><span id="wgws-export"></span></header><div><div class="ws-groups" id="wgws-signgroups" role="group" aria-label="{{ text_everything }}"></div></div><div id="wgws-signs"></div><details class="ws-fold" id="wgws-refusedbox"><summary>{{ text_refused }}</summary><div id="wgws-refused"></div></details></section>
+        <details class="rs-count"><summary>{{ text_counted }}</summary><ul><li>{{ text_sec_files }}</li><li>{{ text_sec_look }}</li><li>{{ text_sec_sent }}</li><li>{{ text_sec_week }}</li></ul></details>
+      </div>
+
+      <div data-page="settings" hidden>
+        <div class="ws-views"><div class="rs-seg" id="wgws-sview" role="group" aria-label="{{ tab_settings }}"></div></div>
+        <div id="wgws-vmails"><section class="rs-card ws-narrow" id="wgws-mails">
+          <h2>{{ text_when }}</h2>
+          <div id="wgws-mailstate" class="ws-state"></div>
+          <div class="ws-presets" id="wgws-presets" role="radiogroup" aria-label="{{ text_when }}"></div>
+          <details class="ws-fold ws-onefold" id="wgws-onefold"><summary>{{ text_one }}</summary>
+            <div id="wgws-topics" class="ws-flush"></div>
+            <div class="ws-inset">
+              <div class="field"><label for="wgws-digest">{{ entry_digest }}</label><select id="wgws-digest" aria-describedby="wgws-digestnote"></select><small class="quiet" id="wgws-digestnote">{{ help_digest }}</small></div>
+              <div class="ws-pair" id="wgws-when"><div class="field" id="wgws-weekdaybox"><label for="wgws-weekday">{{ entry_weekday }}</label><select id="wgws-weekday"></select></div><div class="field"><label for="wgws-hour">{{ entry_hour }}</label><select id="wgws-hour"></select></div></div>
+              <div class="field"><label for="wgws-cap">{{ entry_cap }}</label><input id="wgws-cap" type="number" min="1" max="20" aria-describedby="wgws-caphelp"><small class="quiet" id="wgws-caphelp">{{ help_cap }}</small></div>
+            </div>
+          </details>
+          <div class="field"><label for="wgws-email">{{ entry_email }}</label><input id="wgws-email" type="email" maxlength="96" autocomplete="off"><p class="err" id="wgws-emailerror" role="alert" hidden></p></div>
+          <div class="rs-acts ws-foot"><button type="button" class="btn2 main" id="wgws-savealerts">{{ button_save }}</button><button type="button" class="btn2" id="wgws-test">{{ button_test }}</button></div>
+          <div id="wgws-quietbox" class="ws-quietbox"></div>
+        </section>
+        <section class="rs-card rs-gap ws-narrow2"><details class="ws-fold" id="wgws-pastbox"><summary>{{ text_past }}</summary><div id="wgws-past" class="ws-flush"></div></details></section>
+        </div>
+        <div id="wgws-vwatching" hidden><section class="rs-card ws-narrow" id="wgws-parts"><h2>{{ text_parts }}</h2>
+          <label class="tick ws-main"><input type="checkbox" id="wgws-s-status">{{ entry_status }}</label>
+          <div class="ws-ticks">
+            <label class="tick"><input type="checkbox" id="wgws-s-count">{{ entry_count }}</label>
+            <label class="tick"><input type="checkbox" id="wgws-s-lost">{{ entry_lost }}</label>
+            <label class="tick"><input type="checkbox" id="wgws-s-sessions">{{ entry_sessions }}</label>
+            <label class="tick"><input type="checkbox" id="wgws-s-users">{{ entry_users }}</label>
+            <label class="tick"><input type="checkbox" id="wgws-s-files">{{ entry_files }}</label>
+            <label class="tick"><input type="checkbox" id="wgws-s-actions">{{ entry_actions }}</label>
+            <label class="tick"><input type="checkbox" id="wgws-s-numbers">{{ entry_numbers }}</label>
+            <label class="tick"><input type="checkbox" id="wgws-s-errors">{{ entry_errors }}</label>
+            <label class="tick"><input type="checkbox" id="wgws-s-browser" aria-describedby="wgws-browserhelp">{{ entry_browser }}</label><p class="quiet ws-tickhelp" id="wgws-browserhelp">{{ help_browser }}</p>
+            <label class="tick"><input type="checkbox" id="wgws-s-could">{{ entry_could }}</label>
+          </div>
+          <details class="ws-fold ws-onefold" id="wgws-addressfold"><summary>{{ entry_address }}</summary><div class="ws-inset">
+            <div class="field"><label for="wgws-s-address">{{ entry_address }}</label><select id="wgws-s-address" aria-describedby="wgws-addresshelp"></select><small class="quiet" id="wgws-addresshelp">{{ help_address }}{{ ' ' }}<b id="wgws-here"></b>.</small></div>
+          </div></details>
+          <details class="ws-fold ws-onefold"><summary>{{ text_logs }}</summary><div class="ws-inset">
+            <div class="field"><label for="wgws-s-keep">{{ entry_keep }}</label><input type="number" id="wgws-s-keep" min="7" max="365"></div>
+            <label class="tick ws-main"><input type="checkbox" id="wgws-s-tidy">{{ entry_tidy }}</label>
+            <div class="ws-pair"><div class="field"><label for="wgws-s-size">{{ entry_size }}</label><input type="number" id="wgws-s-size" min="1" max="1000"></div><div class="field"><label for="wgws-s-keeplogs">{{ entry_keeplogs }}</label><input type="number" id="wgws-s-keeplogs" min="7" max="3650"></div></div>
+          </div></details>
+          <div class="rs-acts ws-foot"><button type="button" class="btn2 main" id="wgws-save">{{ button_save }}</button></div>
+        </section></div>
+        <div id="wgws-vkey" hidden><div class="rs-key">
+          <div>
+          <section class="rs-card rs-gap" id="wgws-cronbox"><h2>{{ text_cron }}</h2><p class="quiet">{{ text_cron_help }}</p><code id="wgws-cron"></code><div class="rs-acts" id="wgws-cronacts"></div></section></div>
+          <div><section class="rs-card"><h2>{{ text_kept }}</h2><div id="wgws-kept" class="ws-kept"></div><p class="quiet">{{ text_private }}</p><p class="quiet">{{ text_leave }}</p><div id="wgws-keptparts" class="ws-keptparts"></div></section>
+          <section class="rs-card rs-gap" id="wgws-wipebox"><h2>{{ text_wipe }}</h2><p class="quiet">{{ text_wipe_help }}</p><button type="button" class="btn2 danger" id="wgws-wipe">{{ button_wipe }}</button></section></div>
+        </div></div>
+      </div>
+
+      <p class="quiet rs-foot">{{ heading_title }}{{ ' ' }}{{ version }}</p>
+      <p class="quiet rs-check" id="wgws-check" hidden data-wg-check data-on="{{ wg_check_on|e('html_attr') }}" data-off="{{ wg_check_off|e('html_attr') }}"><span data-state></span><button type="button" class="btn2 bare" data-switch data-label-off="{{ wg_check_switch_off|e('html_attr') }}" data-label-on="{{ wg_check_switch_on|e('html_attr') }}"></button></p>
+    </div>
+    <dialog id="wgws-dialog" aria-labelledby="wgws-dtitle"><form method="dialog" novalidate><h2 id="wgws-dtitle"></h2><p class="ls-path" id="wgws-dpath"></p><div id="wgws-dlike"></div><div class="field" style="margin-top:14px"><label for="wgws-dtarget">{{ entry_target }}</label><input id="wgws-dtarget" maxlength="250" placeholder="/"></div><p class="err" id="wgws-derror" role="alert" hidden></p><div class="rs-acts"><button type="button" class="btn2" id="wgws-dcancel">{{ button_cancel }}</button><button type="submit" class="btn2 main">{{ button_redirect }}</button></div></form></dialog>
+    <dialog id="wgws-sdialog" aria-labelledby="wgws-stitle"><form method="dialog"><h2 id="wgws-stitle"></h2><p id="wgws-stext"></p><div class="rs-acts"><button type="button" class="btn2 main" id="wgws-scancel">{{ button_cancel }}</button><button type="submit" class="btn2" id="wgws-syes"></button></div></form></dialog>
+    <dialog id="wgws-wdialog" aria-labelledby="wgws-wtitle"><form method="dialog" novalidate><h2 id="wgws-wtitle">{{ text_wipe }}</h2><p>{{ text_wipe_help }}</p><div class="field" style="margin-top:14px"><label for="wgws-word">{{ entry_word }}</label><input id="wgws-word" maxlength="10" autocomplete="off"></div><p class="err" id="wgws-werror" role="alert" hidden></p><div class="rs-acts"><button type="button" class="btn2" id="wgws-wcancel">{{ button_cancel }}</button><button type="submit" class="btn2 danger">{{ button_wipe }}</button></div></form></dialog>
+  </div>
+</div>
+<script type="application/json" id="wgws-setup">{{ setup }}</script>
+<script src="view/javascript/webguard_watch_studio_version.js?v={{ version }}" defer></script>
+{{ footer }}

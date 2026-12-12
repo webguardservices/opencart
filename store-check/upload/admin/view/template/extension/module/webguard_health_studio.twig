@@ -1,0 +1,105 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="rs" id="wghs">
+    <div class="rs-top"><div class="rs-in rs-top-row">
+      <div class="rs-name"><span class="rs-brand"><i class="fa fa-heartbeat" aria-hidden="true"></i></span><h1>{{ text_name }}</h1></div>
+      <nav class="rs-tabs" aria-label="{{ text_name }}">
+        <a href="#findings" data-tab="findings" aria-current="page">{{ tab_findings }}</a>
+        <a href="#pictures" data-tab="pictures">{{ tab_pictures }}</a>
+        <a href="#fix" data-tab="fix">{{ tab_fix }}</a>
+        <a href="#since" data-tab="since">{{ tab_since }}</a>
+        <a href="#settings" data-tab="settings">{{ tab_settings }}</a>
+      </nav>
+      <span class="wg-help" data-help></span>
+    </div></div>
+    <div class="rs-in">
+      <div class="rs-update" id="wghs-update" role="status" hidden data-wg-update data-installed="{{ version|e('html_attr') }}" data-feed="https://webguardservices.com/extensions/store-check/latest.json" data-key="webguard_health_studio">
+        <span><b>{{ wg_update_name|e }}{{ ' ' }}<span data-latest></span>{{ ' ' }}{{ wg_update_available|e }}</b>{{ ' ' }}{{ wg_update_installed|format(version)|e }}</span>
+        <a class="btn2" href="https://www.opencart.com/index.php?route=marketplace/extension/info&amp;extension_id=51169" target="_blank" rel="noopener noreferrer">{{ wg_update_get|e }}</a>
+      </div>
+      <div class="wg-head" id="wghs-head"><p class="wg-answer" id="wghs-answer"></p><div class="wg-when"><span id="wghs-when"></span><button type="button" class="wg-sign" id="wghs-counted" aria-haspopup="dialog" aria-label="{{ text_counted }}" title="{{ text_counted }}"><i class="fa fa-info-circle" aria-hidden="true"></i></button><button type="button" class="btn2 main" id="wghs-look"><i class="fa fa-refresh" aria-hidden="true"></i><span>{{ button_look }}</span></button></div></div>
+      <div id="wghs-message" role="status" aria-live="polite"></div>
+      <div class="hs-run rs-card" id="wghs-run" hidden><div class="hs-run-text"><span id="wghs-runtext"></span><button type="button" class="btn2 bare" id="wghs-stop">{{ button_stop }}</button></div><div class="hs-progress" id="wghs-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="{{ js_reading }}"><i></i></div></div>
+
+      <div data-page="findings">
+        <div id="wghs-all">
+          <dl class="rs-tiles" id="wghs-tiles"></dl>
+          <div class="hs-bar"><div class="rs-seg hs-areas" id="wghs-areas" role="group" aria-label="{{ tab_findings }}"></div><div class="rs-filter rs-find hs-find"><label for="wghs-ffind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wghs-ffind" maxlength="100" aria-label="{{ js_search }}" placeholder="{{ js_search }}"></div><a class="btn2 bare" id="wghs-csv"><i class="fa fa-download" aria-hidden="true"></i><span>{{ js_file }}</span></a></div>
+          <p class="quiet wg-limit" id="wghs-looked"></p>
+          <div id="wghs-groups"></div>
+        </div>
+        <section class="rs-card" id="wghs-list" hidden>
+          <header><div class="hs-head"><a class="btn2 bare" href="#findings"><i class="fa fa-arrow-left" aria-hidden="true"></i><span>{{ js_back }}</span></a><h2 id="wghs-lname" tabindex="-1"></h2><div class="quiet" id="wghs-lwhy"></div></div><div class="rs-acts" id="wghs-lacts"></div></header>
+          <div class="hs-tools"><div class="rs-seg" id="wghs-lwhat" role="group"></div><label class="tick" id="wghs-loffbox" hidden><input type="checkbox" id="wghs-loff"><span id="wghs-lofftext"></span></label><div class="rs-filter rs-find"><label for="wghs-lfind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wghs-lfind" maxlength="100" aria-label="{{ js_search }}" placeholder="{{ js_search }}"></div></div>
+          <div id="wghs-lrows"></div>
+        </section>
+      </div>
+
+      <div data-page="since" hidden>
+        <div class="rs-two hs-first">
+          <section class="rs-card"><header><h2>{{ text_new }}</h2></header><div id="wghs-nrows" class="hs-rows"></div></section>
+          <div>
+            <section class="rs-card"><header><h2>{{ text_trend }}</h2><span class="quiet">{{ js_trend_name }}</span></header><div id="wghs-trend"></div></section>
+          </div>
+        </div>
+        <section class="rs-card hs-below"><header><h2>{{ text_runs }}</h2></header><div id="wghs-runs" class="hs-rows"></div></section>
+      </div>
+
+      <div data-page="pictures" hidden>
+        <dl class="rs-tiles" id="wghs-ptiles"></dl>
+        <div class="rs-two">
+          <section class="rs-card"><header><h2>{{ text_page }}</h2></header><div>
+            <div class="rs-filters hs-flat"><div class="rs-filter"><label for="wghs-page">{{ entry_page }}</label><select id="wghs-page"></select></div><div class="rs-filter"><label for="wghs-width">{{ entry_width }}</label><select id="wghs-width"><option value="390">{{ option_phone }}</option><option value="1366">{{ option_computer }}</option></select></div><button type="button" class="btn2" id="wghs-pagelook">{{ js_page_look }}</button></div>
+            <div id="wghs-pageout" aria-live="polite"></div>
+          </div></section>
+          <section class="rs-card"><header><h2>{{ text_lighter }}</h2><span id="wghs-lstate"></span></header><div id="wghs-light"></div></section>
+        </div>
+        <section class="rs-card hs-below"><header><h2>{{ text_folder }}</h2><span class="quiet" id="wghs-pcount"></span></header>
+          <div class="hs-tools"><div class="rs-filter"><label for="wghs-psort">{{ entry_sort }}</label><select id="wghs-psort"></select></div><div class="rs-filter rs-find"><label for="wghs-pfind"><i class="fa fa-search" aria-hidden="true"></i></label><input id="wghs-pfind" maxlength="100" aria-label="{{ js_search }}" placeholder="{{ js_search }}"></div></div>
+          <div id="wghs-prows"></div>
+        </section>
+      </div>
+
+      <div data-page="fix" hidden>
+        <div class="rs-two hs-first hs-fix">
+          <section class="rs-card"><header><h2 id="wghs-fhead">{{ text_queue }}</h2><div class="rs-acts" id="wghs-fnav"></div></header><div id="wghs-fone"></div></section>
+          <div>
+            <section class="rs-card" id="wghs-fbulk" hidden><header><h2>{{ text_bulk }}</h2><span class="quiet" id="wghs-fbn"></span></header><div id="wghs-fbody"></div></section>
+            <section class="rs-card" id="wghs-fchanges-box"><header><h2>{{ text_changes }}</h2></header><div id="wghs-fchanges" class="hs-rows"></div></section>
+          </div>
+        </div>
+      </div>
+
+      <div data-page="settings" hidden><div class="rs-key">
+        <div><section class="rs-card"><h2>{{ text_weekly }}</h2><div>
+          <label class="tick"><input type="checkbox" id="wghs-weekly"><span>{{ entry_weekly }}</span></label><small class="quiet hs-under">{{ help_weekly }}</small>
+          <label class="tick"><input type="checkbox" id="wghs-digest"><span>{{ entry_digest }}</span></label><small class="quiet hs-under">{{ help_digest }}</small>
+          <div class="field hs-field"><label for="wghs-email">{{ entry_email }}</label><input id="wghs-email" type="email" maxlength="96"><small class="quiet">{{ help_email }}</small></div>
+          <p class="err" id="wghs-werror" role="alert" hidden></p>
+          <p class="quiet" id="wghs-wstate"></p>
+          <button type="button" class="btn2 main" id="wghs-wsave">{{ button_save }}</button>
+        </div></section>
+        </div>
+        <div><section class="rs-card"><h2>{{ text_connect }}</h2><div>
+          <p class="quiet">{{ help_connect }}</p>
+          <p class="quiet" id="wghs-cstate" role="status"></p>
+          <p class="err" id="wghs-cerror" role="alert" hidden></p>
+          <div class="rs-acts"><button type="button" class="btn2 main" id="wghs-connect">{{ button_connect }}</button><button type="button" class="btn2" id="wghs-csend" hidden>{{ button_send }}</button><button type="button" class="btn2" id="wghs-cdrop" hidden>{{ button_disconnect }}</button></div>
+        </div></section></div></div>
+        <details class="rs-card wg-more" id="wghs-moreset"><summary><i class="fa fa-sliders" aria-hidden="true"></i><span>{{ text_more }}</span></summary><div class="wg-moregrid">
+        <section><h2>{{ text_shown }}</h2><div><label class="tick"><input type="checkbox" id="wghs-could"><span>{{ entry_could }}</span></label><small class="quiet hs-under">{{ help_could }}</small></div></section>
+        <section><h2>{{ text_support }}</h2><p class="quiet">{{ text_support_help }}</p><button type="button" class="btn2" id="wghs-support"><i class="fa fa-copy" aria-hidden="true"></i><span>{{ button_support }}</span></button><div class="field" hidden><textarea id="wghs-supporttext" rows="9" readonly aria-label="{{ text_support }}"></textarea></div></section>
+        {% if older %}<section><h2>{{ text_moved }}</h2><ul class="hs-moved"><li>{{ text_moved_1 }}</li><li>{{ text_moved_2 }}</li><li>{{ text_moved_3 }}</li></ul></section>{% endif %}
+        <section><h2>{{ text_kept }}</h2><p class="quiet">{{ text_kept_help }}</p><p class="quiet" id="wghs-kept"></p></section>
+        <section id="wghs-wipebox"><h2>{{ text_wipe }}</h2><p class="quiet">{{ text_wipe_help }}</p><button type="button" class="btn2 danger" id="wghs-wipe">{{ text_wipe }}</button></section>
+        </div></details></div>
+      <dialog id="wghs-how" class="wg-how" aria-labelledby="wghs-howname"><h2 id="wghs-howname" tabindex="-1">{{ text_counted }}</h2><ul id="wghs-howlist"></ul><div class="rs-acts"><button type="button" class="btn2" id="wghs-howclose">{{ js_close }}</button></div></dialog>
+      <dialog id="wghs-ignore" aria-labelledby="wghs-iname"><form method="dialog" novalidate><h2 id="wghs-iname"></h2><div class="field"><label for="wghs-ireason">{{ entry_reason }}</label><input id="wghs-ireason" maxlength="200"></div><div class="field"><label for="wghs-iuntil">{{ entry_until }}</label><select id="wghs-iuntil"></select></div><p class="err" id="wghs-ierror" role="alert" hidden></p><div class="rs-acts"><button type="button" class="btn2" id="wghs-icancel">{{ button_cancel }}</button><button type="submit" class="btn2 main" id="wghs-isave">{{ js_aside }}</button></div></form></dialog>
+      <p class="quiet rs-foot">{{ heading_title }}{{ ' ' }}{{ version }}</p>
+      <p class="quiet rs-check" id="wghs-check" hidden data-wg-check data-on="{{ wg_check_on|e('html_attr') }}" data-off="{{ wg_check_off|e('html_attr') }}"><span data-state></span><button type="button" class="btn2 bare" data-switch data-label-off="{{ wg_check_switch_off|e('html_attr') }}" data-label-on="{{ wg_check_switch_on|e('html_attr') }}"></button></p>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="wghs-setup">{{ setup }}</script>
+<script src="view/javascript/webguard_health_studio_version.js?v={{ version }}" defer></script>
+{{ footer }}

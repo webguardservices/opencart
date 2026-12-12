@@ -1,0 +1,39 @@
+{# OpenCart 3.0.3.3 and older drop the white space in front of a value on PHP 7.4 and later. A space that has to stay is therefore written as a value of its own. #}{% autoescape 'html' %}
+{% if report_error %}
+<div class="alert alert-danger rb-error" role="alert">{{ report_error }}</div>
+{% else %}
+{% if comparison_notice %}<p class="alert alert-info rb-comparison-notice">{{ comparison_notice }}</p>{% endif %}
+{% if comparison %}<section class="rb-comparison" aria-label="Period comparison"><h3>Period comparison</h3><p>{{ comparison_period }}</p><p class="text-muted rb-comparison-footnote">Equal-length date windows. The current period may be incomplete.</p><div class="rb-comparison-grid">{% for metric in comparison %}<article class="rb-metric" data-metric="{{ metric.key }}"><h4>{{ metric.label }}</h4><strong class="rb-current">{{ metric.current }}</strong><span>Previous: <span class="rb-previous">{{ metric.previous }}</span></span><span class="rb-change">{{ metric.change }}</span></article>{% endfor %}</div></section>{% endif %}
+<div class="table-responsive">
+  <table class="table table-bordered table-hover" data-rb-export-pages="{{ export_pages }}">
+    <thead>
+      <tr>
+        {% for column in columns %}
+        <th scope="col" aria-sort="{{ column.sorted ? (filter_dir == 'asc' ? 'ascending' : 'descending') : 'none' }}" class="{{ column.numeric ? 'text-right' : 'text-left' }}" style="white-space:nowrap;"><button type="button" class="rb-sort" data-key="{{ column.key }}" data-numeric="{{ column.numeric ? 1 : 0 }}">{{ column.label }}{% if column.sorted %} <i class="fa fa-sort-{{ filter_dir == 'asc' ? 'asc' : 'desc' }}"></i>{% endif %}</button><span class="rb-column-actions"><button type="button" class="rb-move" data-key="{{ column.key }}" data-step="-1" aria-label="Move{{ ' ' }}{{ column.label }} left" title="Move column left"{% if loop.first %} disabled{% endif %}><i class="fa fa-angle-left"></i></button><button type="button" class="rb-move" data-key="{{ column.key }}" data-step="1" aria-label="Move{{ ' ' }}{{ column.label }} right" title="Move column right"{% if loop.last %} disabled{% endif %}><i class="fa fa-angle-right"></i></button></span></th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% if rows %}
+      {% for row in rows %}
+      <tr>
+        {% for cell in row %}
+        <td class="{{ columns[loop.index0].numeric ? 'text-right' : 'text-left' }}">{{ cell }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+      {% else %}
+      <tr>
+        <td class="text-center" colspan="{{ colspan }}">{{ text_no_results }} <span class="text-muted rb-empty-help">Try a wider date range, another status or a shorter search.</span></td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+<div class="row rb-page-controls">
+  <div class="col-sm-6 text-left">{{ pagination|raw }}</div>
+  <div class="col-sm-6 text-right"><label class="rb-page-size-label">Rows per page <select class="form-control rb-page-size" aria-label="Rows per page">{% for size in page_sizes %}<option value="{{ size }}"{% if size == page_size %} selected{% endif %}>{{ size }}</option>{% endfor %}</select></label><div>{{ results }}</div></div>
+</div>
+
+{% endif %}
+{% endautoescape %}
